@@ -63,11 +63,14 @@ def record_experiment(args, config, training_source, digest):
     experiment.update(recorded_at=previous.get("recorded_at") or datetime.now(timezone.utc).isoformat(),
                       prediction_path=previous.get("prediction_path", str(csv_path)))
     inference_path = csv_path.with_name("inference.json")
+    inference = json.loads(inference_path.read_text()) if inference_path.is_file() else {}
+    if "tta" in inference:
+        experiment["inference_tta"] = inference["tta"]
     metrics_path = config_path.with_name("metrics.json")
-    if "local_validation" not in previous and inference_path.is_file() and metrics_path.is_file():
-        epoch = json.loads(inference_path.read_text()).get("checkpoint_epoch")
+    epoch = inference.get("checkpoint_epoch")
+    if "local_validation" not in previous and epoch is not None and metrics_path.is_file():
         metrics = json.loads(metrics_path.read_text())
-        if epoch is not None and metrics.get("setup") == config:
+        if metrics.get("setup") == config:
             for entry in metrics["epochs"]:
                 if entry["epoch"] == epoch:
                     experiment.update(checkpoint_epoch=epoch, local_validation=entry["synthetic_validation"])
@@ -80,7 +83,7 @@ def record_experiment(args, config, training_source, digest):
 def export_scores(ledger):
     ledger.mkdir(parents=True, exist_ok=True)
     path = ledger / "experiment_scores.csv"
-    columns = ("run_id", "experiment", "training_source", "checkpoint_epoch", "rle_order",
+    columns = ("run_id", "experiment", "training_source", "checkpoint_epoch", "rle_order", "head_type", "inference_tta",
                "synthetic_mean_dice", "synthetic_dice_other", "synthetic_dice_buildings",
                "synthetic_dice_water", "synthetic_dice_trees", *SCORE_FIELDS,
                "recorded_at", "prediction_sha256", "experiment_record")
@@ -95,6 +98,8 @@ def export_scores(ledger):
             dice = validation.get("dice_by_class", {})
             row = {key: experiment.get(key) for key in columns}
             row["rle_order"] = experiment.get("rle_order", "F")
+            row["head_type"] = experiment["model_config"].get("head_type", "last")
+            row["inference_tta"] = experiment.get("inference_tta", "none")
             row.update({key: scores.get(key) for key in SCORE_FIELDS})
             row.update(synthetic_mean_dice=validation.get("mean_dice"),
                        experiment_record=file.relative_to(ledger).as_posix())

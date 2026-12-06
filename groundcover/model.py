@@ -95,8 +95,10 @@ class LinearSegmenter(nn.Module):
         if sum(p.numel() for p in model.parameters()) != PARAMETERS:
             raise ValueError("Unexpected pretrained parameter count")
         self.backbone = model.requires_grad_(False).eval()
-        feature_layers = len(INTERMEDIATE_BLOCKS) if head_type == "multilayer" else 1
-        self.head = nn.Conv2d(1024 * feature_layers, len(CLASS_NAMES), kernel_size=1)
+        self.multilayer = head_type != "last"
+        feature_layers = len(INTERMEDIATE_BLOCKS) if self.multilayer else 1
+        kernel = 3 if head_type == "multilayer-conv" else 1
+        self.head = nn.Conv2d(1024 * feature_layers, len(CLASS_NAMES), kernel_size=kernel, padding=kernel // 2)
         processor = json.loads((model_dir / "preprocessor_config.json").read_text())
         self.register_buffer("mean", torch.tensor(processor["image_mean"]).view(1, 3, 1, 1))
         self.register_buffer("std", torch.tensor(processor["image_std"]).view(1, 3, 1, 1))
@@ -113,10 +115,9 @@ class LinearSegmenter(nn.Module):
             raise ValueError("Model input dimensions must both be divisible by 16")
         with torch.no_grad():
             x = (rgb.float().mul_(1 / 255) - self.mean) / self.std
-            multilayer = self.head_type == "multilayer"
-            outputs = self.backbone(pixel_values=x.to(self.backbone.dtype), output_hidden_states=multilayer)
+            outputs = self.backbone(pixel_values=x.to(self.backbone.dtype), output_hidden_states=self.multilayer)
             patches = outputs.last_hidden_state[:, 5:]
-            if multilayer:
+            if self.multilayer:
                 # Hidden-state 0 is the embedding; use the final norm on each intermediate block.
                 intermediate = [self.backbone.norm(outputs.hidden_states[index + 1][:, 5:])
                                 for index in INTERMEDIATE_BLOCKS[:-1]]

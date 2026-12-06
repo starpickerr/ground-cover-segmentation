@@ -33,7 +33,7 @@ sh run_experiment.sh infer-test sat493m-multilayer-1ep
 | SAT-493M 四层（汇报主方案） | [Meta / ModelScope SAT-493M](https://www.modelscope.cn/models/facebook/dinov3-vitl16-pretrain-sat493m) | [best.pt](checkpoints/sat493m-multilayer-1ep/best.pt) · [last.pt](checkpoints/sat493m-multilayer-1ep/last.pt) | 0.62829 / 0.64720 |
 | LVD-1689M 四层（换骨干对照） | [Meta / ModelScope LVD-1689M](https://www.modelscope.cn/models/facebook/dinov3-vitl16-pretrain-lvd1689m) | [best.pt](checkpoints/lvd1689m-multilayer-1ep/best.pt) · [last.pt](checkpoints/lvd1689m-multilayer-1ep/last.pt) | 0.69232 / 0.68098 |
 
-仓库包含两套实际训练 1 轮后的分类头、续训状态、配置和逐轮验证指标，**不包含**两套官方骨干文件、数据集、预测原文件或账号凭据。[SHA256SUMS](checkpoints/SHA256SUMS) 可在仓库根目录用 `sha256sum -c checkpoints/SHA256SUMS` 验证。分类头交接附 [DINOv3 许可](checkpoints/DINOv3-LICENSE.md)，课程训练数据只通过其发布源获取。
+仓库包含两套四层线性分类头及其续训状态，也包含 [SAT 3×3 卷积头](checkpoints/sat493m-multilayer-conv-1ep/best.pt) 和对应配置、验证指标。卷积头仅发布用于推理和 `--init-head` 的 checkpoint，不发布其优化器状态。仓库**不包含**两套官方骨干文件、数据集、预测原文件或账号凭据。[SHA256SUMS](checkpoints/SHA256SUMS) 可在仓库根目录用 `sha256sum -c checkpoints/SHA256SUMS` 验证。分类头交接附 [DINOv3 许可](checkpoints/DINOv3-LICENSE.md)，课程训练数据只通过其发布源获取。
 
 ### 下载并核验官方骨干
 
@@ -235,6 +235,36 @@ done
 LVD-1689M 来自 [ModelScope 的 Meta 模型仓库](https://www.modelscope.cn/models/facebook/dinov3-vitl16-pretrain-lvd1689m/summary)，按 [Meta 上游版本 ea8dc286](https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m/tree/ea8dc2863c51be0a264bab82070e3e8836b02d51) 的 Git LFS 指针校验权重。两种权重都保留，各自使用对应的 RGB 归一化配置；推理或恢复时传入与训练一致的 `--backbone`、`--head`。
 
 在全程使用 C 编码、训练 1 轮且颜色增强相同的对照中，SAT 末层为 0.53297 / 0.52039，课程主方案 SAT 四层为 **0.62829 / 0.64720**（提交 59418220），LVD 四层对照为 0.69232 / 0.68098（提交 59418408）。这里依次为 Public / Private。汇报使用 [SAT 四层预测](runs/sat493m-multilayer-1ep/real_test/submission.csv)；[完整表格](runs/kaggle_submissions/experiment_scores.csv)也保留其他模型、训练轮数和旧编码的记录。这些文件位于本机运行目录，不随源码分发。
+
+## SAT 四层特征：卷积头和翻转 TTA 消融
+
+固定 SAT-493M、四个特征层、数据划分、训练 1 轮、种子 42、颜色增强和 C 编码。两种头都以同样的训练参数独立训练。卷积头只把 patch 网格上的 1×1 分类卷积换为带一格填充的 3×3 分类卷积；TTA 不改 checkpoint，只在输出尺寸处把水平翻转分支的分数翻回，与原分支的 logits 等权平均后取类别。两项分别开关，不用 Kaggle 分数选择 checkpoint。
+
+```sh
+# 需要重训时才运行：sh run_experiment.sh train sat493m-multilayer-conv-1ep
+# 已提供两个头的权重；直接复现四组预测，不需要重训。
+official="$project/data/kaggle/official"
+for head in multilayer multilayer-conv; do
+  checkpoint="checkpoints/sat493m-$head-1ep/best.pt"
+  for tta in none hflip; do
+    "$py" -m groundcover infer --backbone sat493m --head "$head" --tta "$tta" \
+      --checkpoint "$checkpoint" --split real_test --images "$official/real_test" \
+      --sample-submission "$official/submission_template.csv" --rle-order C \
+      --output "$project/runs/sat493m-$head-$tta/real_test"
+  done
+done
+```
+
+评分时为四组预测指定不同的 `--run-id`；`--config` 使用对应 checkpoint 目录的 `config.json`。TTA 不产生新训练配置。汇报优先推荐线性头＋TTA（无需重训）；卷积头＋TTA 作为本次最高分的 SAT 组合。
+
+| SAT 四层分类头 | 水平翻转 TTA | Kaggle Public | Kaggle Private | 提交 ID |
+| --- | --- | ---: | ---: | ---: |
+| 1×1 线性头 | 否 | 0.62829 | 0.64720 | 59418220 |
+| 1×1 线性头 | 是 | 0.64529 | 0.65039 | 59438339 |
+| 3×3 卷积头 | 否 | 0.63945 | 0.63774 | 59438590 |
+| 3×3 卷积头 | 是 | **0.65898** | **0.65096** | 59438712 |
+
+两种头使用 TTA 都提高了 Public 和 Private。3×3 头不加 TTA 时 Private 下降；加 TTA 后，比加 TTA 的 1×1 头仅高 0.00057 Private。以上是固定种子下的课程赛后评分，不代表稳定性或正式名次。
 
 ## Kaggle 赛后课程评分
 

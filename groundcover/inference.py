@@ -93,6 +93,14 @@ def reencode(args):
     write_json(args.output / "inference.json", summary)
 
 
+def predict_logits(model, rgb, output_size, tta):
+    logits = model(rgb, output_size=output_size)
+    if tta == "hflip":
+        flipped = model(rgb.flip(-1), output_size=output_size)
+        logits = (logits + flipped.flip(-1)) * 0.5
+    return logits
+
+
 @torch.inference_mode()
 def infer(args):
     images = image_index(args.images)
@@ -118,7 +126,7 @@ def infer(args):
         width, height = image.size
         resized = image.resize((SIZE, SIZE), Image.Resampling.BILINEAR)
         rgb = torch.from_numpy(np.array(resized)).permute(2, 0, 1).unsqueeze(0).to(args.device)
-        logits = model(rgb, output_size=(height, width))
+        logits = predict_logits(model, rgb, (height, width), args.tta)
         mask = logits.argmax(1)[0].to(torch.uint8).cpu().numpy()
         class_pixels += np.bincount(mask.ravel(), minlength=len(CLASS_NAMES))
         predicted[image_id] = masks / f"{image_id}.png"
@@ -134,7 +142,7 @@ def infer(args):
             triptych.save(previews / f"{image_id}.png")
         sizes[f"{width}x{height}"] = sizes.get(f"{width}x{height}", 0) + 1
     summary = {"split": args.split, "images": len(images), "original_dimensions": sizes,
-               "checkpoint_epoch": state["epoch"], "labels": False,
+               "checkpoint_epoch": state["epoch"], "labels": False, "tta": args.tta,
                "experiment": "course_only_not_kaggle_score",
                "predicted_class_pixels": dict(zip(CLASS_NAMES, class_pixels.tolist()))}
     if args.split == "real_test":

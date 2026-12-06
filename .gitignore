@@ -13,5 +13,6 @@ runs/
 submission/
 !checkpoints/sat493m-multilayer-1ep/best.pt
 !checkpoints/sat493m-multilayer-1ep/last.pt
+!checkpoints/sat493m-multilayer-conv-1ep/best.pt
 !checkpoints/lvd1689m-multilayer-1ep/best.pt
 !checkpoints/lvd1689m-multilayer-1ep/last.pt
