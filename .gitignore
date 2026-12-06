@@ -1,0 +1,17 @@
+__pycache__/
+.venv/
+*.part
+*.pt
+*.ckpt
+*.safetensors
+access_token
+kaggle.json
+.env
+data/
+models/
+runs/
+submission/
+!checkpoints/sat493m-multilayer-1ep/best.pt
+!checkpoints/sat493m-multilayer-1ep/last.pt
+!checkpoints/lvd1689m-multilayer-1ep/best.pt
+!checkpoints/lvd1689m-multilayer-1ep/last.pt
