@@ -79,6 +79,36 @@ def verify_files(root: Path, weights: Weights):
     return config
 
 
+class FourLayerHead(nn.Module):
+    """Patch-wise layer selection or an equally sized additive control."""
+
+    def __init__(self, channels_per_layer, layer_count, class_count, adaptive):
+        super().__init__()
+        self.in_channels = channels_per_layer * layer_count
+        self.layer_count = layer_count
+        self.class_count = class_count
+        self.adaptive = adaptive
+        self.classifier = nn.Conv2d(self.in_channels, class_count, kernel_size=1)
+        outputs = layer_count if adaptive else class_count
+        self.modulation = nn.Conv2d(self.in_channels, outputs, kernel_size=1)
+        nn.init.zeros_(self.modulation.weight)
+        nn.init.zeros_(self.modulation.bias)
+
+    def forward(self, grid):
+        modulation = self.modulation(grid)
+        if not self.adaptive:
+            return self.classifier(grid) + modulation.tanh()
+
+        # Split the same 1x1 classifier into four per-layer contributions.
+        weights = self.classifier.weight.unflatten(1, (self.layer_count, -1))
+        weights = weights.transpose(0, 1).flatten(0, 1)
+        per_layer = F.conv2d(grid, weights, groups=self.layer_count)
+        per_layer = per_layer.unflatten(1, (self.layer_count, self.class_count))
+        # Uniform gates initially recover the original sum, including its scale.
+        gates = modulation.softmax(dim=1).unsqueeze(2) * self.layer_count
+        return (per_layer * gates).sum(dim=1) + self.classifier.bias.view(1, -1, 1, 1)
+
+
 class LinearSegmenter(nn.Module):
     def __init__(self, model_dir, device, precision, backbone="sat493m", head_type="last"):
         super().__init__()
@@ -97,8 +127,12 @@ class LinearSegmenter(nn.Module):
         self.backbone = model.requires_grad_(False).eval()
         self.multilayer = head_type != "last"
         feature_layers = len(INTERMEDIATE_BLOCKS) if self.multilayer else 1
-        kernel = 3 if head_type == "multilayer-conv" else 1
-        self.head = nn.Conv2d(1024 * feature_layers, len(CLASS_NAMES), kernel_size=kernel, padding=kernel // 2)
+        if head_type in ("multilayer-gated", "multilayer-additive"):
+            self.head = FourLayerHead(1024, feature_layers, len(CLASS_NAMES),
+                                      adaptive=head_type == "multilayer-gated")
+        else:
+            kernel = 3 if head_type == "multilayer-conv" else 1
+            self.head = nn.Conv2d(1024 * feature_layers, len(CLASS_NAMES), kernel_size=kernel, padding=kernel // 2)
         processor = json.loads((model_dir / "preprocessor_config.json").read_text())
         self.register_buffer("mean", torch.tensor(processor["image_mean"]).view(1, 3, 1, 1))
         self.register_buffer("std", torch.tensor(processor["image_std"]).view(1, 3, 1, 1))

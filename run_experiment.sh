@@ -15,6 +15,8 @@ Presets:
   linear-5ep-color       SAT last layer, 5 epochs with color augmentation
   linear-cosine-dice-10ep SAT last layer, 10-epoch optimization comparison
   sat493m-multilayer-conv-1ep SAT four-layer features with a 3x3 head
+  sat493m-multilayer-gated-1ep SAT four-layer features with patch-wise gates
+  sat493m-multilayer-additive-1ep Equal-parameter additive control for the gates
   lvd1689m-multilayer-1ep Optional pretrained-backbone comparison
 USAGE
 }

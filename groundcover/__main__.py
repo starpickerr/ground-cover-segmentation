@@ -21,7 +21,10 @@ def nonnegative(value):
 
 def model_options(parser):
     parser.add_argument("--backbone", choices=("sat493m", "lvd1689m"), default="sat493m")
-    parser.add_argument("--head", choices=("last", "multilayer", "multilayer-conv"), default="last")
+    parser.add_argument("--head",
+                        choices=("last", "multilayer", "multilayer-conv",
+                                 "multilayer-gated", "multilayer-additive"),
+                        default="last")
     parser.add_argument("--model-dir", type=Path, help="Local model directory; defaults to the selected backbone cache")
     parser.add_argument("--device", default="cuda", choices=("cpu", "cuda"))
     parser.add_argument("--precision", choices=("fp32", "bf16"), default="bf16")

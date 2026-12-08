@@ -1,0 +1,75 @@
+{
+  "setup": {
+    "experiment": "synthetic_course_baseline",
+    "data_revision": "809a459b5cdff5b73586d15b93bd26682a7d71eb",
+    "weights_sha256": "4e6356d992c1301b5e7c275f465e47296c5c4ad17052e262b29fc21e82ccc698",
+    "seed": 42,
+    "audit_sha256": "11f387df3e73a89e0c2e684921894ff001c2d6978742da595ca18a7b3bcf4934",
+    "batch_size": 8,
+    "precision": "bf16",
+    "learning_rate": 0.001,
+    "split_sizes": {
+      "train": 24080,
+      "val": 6020
+    },
+    "torch": "2.7.1+cu128",
+    "transformers": "4.57.1",
+    "backbone": "facebook/dinov3-vitl16-pretrain-sat493m",
+    "head_type": "multilayer-additive",
+    "train_color_jitter": {
+      "brightness": 0.15,
+      "contrast": 0.15,
+      "saturation": 0.15
+    }
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "synthetic_train": {
+        "pairs": 24080,
+        "valid_pixels": 6311053016,
+        "cross_entropy": 0.36885904614067655,
+        "seconds": 310.5828988738358
+      },
+      "synthetic_validation": {
+        "pairs": 6020,
+        "valid_pixels": 1577774888,
+        "cross_entropy": 0.351583275064459,
+        "seconds": 75.97932245163247,
+        "mean_dice": 0.8780511448037586,
+        "dice_by_class": {
+          "Other": 0.834627368453697,
+          "Buildings": 0.8848491184362305,
+          "Water": 0.9392908475161774,
+          "Trees": 0.8534372448089297
+        },
+        "confusion_matrix": [
+          [
+            526201988,
+            39033620,
+            937500,
+            83350625
+          ],
+          [
+            41501295,
+            380019170,
+            63108,
+            9786944
+          ],
+          [
+            1214374,
+            110050,
+            22840125,
+            382126
+          ],
+          [
+            42485361,
+            8413467,
+            245292,
+            421189843
+          ]
+        ]
+      }
+    }
+  ]
+}

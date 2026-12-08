@@ -1,0 +1,23 @@
+{
+  "experiment": "synthetic_course_baseline",
+  "data_revision": "809a459b5cdff5b73586d15b93bd26682a7d71eb",
+  "weights_sha256": "4e6356d992c1301b5e7c275f465e47296c5c4ad17052e262b29fc21e82ccc698",
+  "seed": 42,
+  "audit_sha256": "11f387df3e73a89e0c2e684921894ff001c2d6978742da595ca18a7b3bcf4934",
+  "batch_size": 8,
+  "precision": "bf16",
+  "learning_rate": 0.001,
+  "split_sizes": {
+    "train": 24080,
+    "val": 6020
+  },
+  "torch": "2.7.1+cu128",
+  "transformers": "4.57.1",
+  "backbone": "facebook/dinov3-vitl16-pretrain-sat493m",
+  "head_type": "multilayer-gated",
+  "train_color_jitter": {
+    "brightness": 0.15,
+    "contrast": 0.15,
+    "saturation": 0.15
+  }
+}
