@@ -2,14 +2,17 @@
 import csv
 import json
 from collections import defaultdict
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 import torch
 from PIL import Image, ImageOps
 
+from . import COURSE_EXPERIMENT
 from .data import CLASS_NAMES, SIZE, write_json
 from .official import SUBMISSION_COLUMNS
-from .train import load_head, new_model
+from .train import evaluation_model
 
 PALETTE = np.array([[176, 171, 159], [230, 95, 75], [65, 156, 225], [49, 129, 76]],
                    dtype=np.uint8)
@@ -106,12 +109,21 @@ def infer(args):
     images = image_index(args.images)
     if args.split == "real_test":
         read_template(args.sample_submission, images)
-    model = new_model(args)
-    state = load_head(model, args.checkpoint)
-    if state["setup"]["experiment"] != "synthetic_course_baseline":
-        raise ValueError("Real-world inference requires a full course baseline checkpoint")
+    model, state = evaluation_model(args)
+    if state["setup"]["experiment"] != COURSE_EXPERIMENT or state["epoch"] < 1:
+        raise ValueError("Real-world inference requires a trained full-data scratch checkpoint")
     output = args.output
-    output.mkdir(parents=True, exist_ok=False)
+    if output.exists():
+        raise FileExistsError(output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix=f".{output.name}-", dir=output.parent) as temporary:
+        staging = Path(temporary) / "predictions"
+        staging.mkdir()
+        infer_images(model, state, args, images, staging)
+        staging.rename(output)
+
+
+def infer_images(model, state, args, images, output):
     masks = output / "masks"
     masks.mkdir()
     previews = output / "previews"
@@ -143,7 +155,7 @@ def infer(args):
         sizes[f"{width}x{height}"] = sizes.get(f"{width}x{height}", 0) + 1
     summary = {"split": args.split, "images": len(images), "original_dimensions": sizes,
                "checkpoint_epoch": state["epoch"], "labels": False, "tta": args.tta,
-               "experiment": "course_only_not_kaggle_score",
+               "experiment": "course_only_not_kaggle_score", "model_setup": state["setup"],
                "predicted_class_pixels": dict(zip(CLASS_NAMES, class_pixels.tolist()))}
     if args.split == "real_test":
         summary["rle_order"] = args.rle_order

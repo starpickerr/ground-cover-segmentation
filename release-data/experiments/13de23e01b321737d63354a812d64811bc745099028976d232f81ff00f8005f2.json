@@ -1,0 +1,110 @@
+{
+  "run_id": "unet-multiscale-geometry",
+  "experiment": "scratch_course_segmentation",
+  "config_path": "../scratch/main-ablation-v1/unet-multiscale-geometry/config.json",
+  "model_config": {
+    "experiment": "scratch_course_segmentation",
+    "model": "scratch-unet-v1",
+    "initialization": "random",
+    "data_revision": "809a459b5cdff5b73586d15b93bd26682a7d71eb",
+    "seed": 42,
+    "trainable_parameters": 5880329,
+    "audit_sha256": "11f387df3e73a89e0c2e684921894ff001c2d6978742da595ca18a7b3bcf4934",
+    "batch_size": 16,
+    "precision": "bf16",
+    "learning_rate": 0.0003,
+    "epochs": 25,
+    "views_per_image": 2,
+    "consistency_mode": "none",
+    "consistency_weight": 0.0,
+    "boundary_width_pixels": 2,
+    "split_sizes": {
+      "train": 24080,
+      "val": 6020
+    },
+    "torch": "2.7.1+cu128",
+    "components": "mg",
+    "geometry": {
+      "distance": "chessboard",
+      "radius": 8,
+      "ignore_margin": 9,
+      "weight": 0.1,
+      "huber_beta": 0.1
+    },
+    "train_color_jitter": {
+      "brightness": 0.15,
+      "contrast": 0.15,
+      "saturation": 0.15
+    },
+    "dice_loss_weight": 0.25,
+    "strong_view": {
+      "color_jitter": 0.3,
+      "gamma": [
+        0.75,
+        1.35
+      ]
+    },
+    "weight_decay": 0.0001,
+    "lr_schedule": {
+      "name": "cosine",
+      "epochs": 25,
+      "warmup_epochs": 0.25,
+      "minimum_lr_ratio": 0.05
+    }
+  },
+  "training_source": "syntheworld",
+  "prediction_sha256": "aa1198566142d5fca7a2f588b112ee747dac01c13e98b95a96089efec0cd3455",
+  "rle_order": "C",
+  "recorded_at": "2026-12-09T10:02:09.450012+00:00",
+  "inference_tta": "none",
+  "checkpoint_epoch": 25,
+  "local_validation": {
+    "pairs": 6020,
+    "valid_pixels": 1577774888,
+    "cross_entropy": 0.10062267228339072,
+    "seconds": 60.27193796914071,
+    "objective": 0.10062267228339072,
+    "mean_dice": 0.9682449892290211,
+    "pixel_accuracy": 0.9610998169214111,
+    "dice_by_class": {
+      "Other": 0.9555754658707554,
+      "Buildings": 0.9809271131137947,
+      "Water": 0.9870945558458764,
+      "Trees": 0.949382822085658
+    },
+    "confusion_matrix": [
+      [
+        614548642,
+        5481373,
+        198767,
+        29294951
+      ],
+      [
+        6871655,
+        422282292,
+        11560,
+        2205010
+      ],
+      [
+        248776,
+        6946,
+        24200538,
+        90415
+      ],
+      [
+        15044993,
+        1844946,
+        76340,
+        455367684
+      ]
+    ],
+    "boundary_width_pixels": 2,
+    "mean_boundary_iou": 0.6584215318270883,
+    "boundary_iou_by_class": {
+      "Other": 0.672717635667487,
+      "Buildings": 0.7437431542938505,
+      "Water": 0.7137716031068061,
+      "Trees": 0.5034537342402096
+    }
+  }
+}

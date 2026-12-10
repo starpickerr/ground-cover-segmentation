@@ -1,7 +1,7 @@
 import argparse
 from pathlib import Path
 
-from . import ROOT
+from . import INITIALIZATION, MODEL, ROOT
 from .data import SIZE, audit, write_json
 
 
@@ -20,12 +20,6 @@ def nonnegative(value):
 
 
 def model_options(parser):
-    parser.add_argument("--backbone", choices=("sat493m", "lvd1689m"), default="sat493m")
-    parser.add_argument("--head",
-                        choices=("last", "multilayer", "multilayer-conv",
-                                 "multilayer-gated", "multilayer-additive"),
-                        default="last")
-    parser.add_argument("--model-dir", type=Path, help="Local model directory; defaults to the selected backbone cache")
     parser.add_argument("--device", default="cuda", choices=("cpu", "cuda"))
     parser.add_argument("--precision", choices=("fp32", "bf16"), default="bf16")
 
@@ -42,54 +36,43 @@ def synthetic_options(parser):
 def verify_model(args):
     import torch
 
-    from .model import WEIGHT_SIZE
     from .train import new_model
 
     model = new_model(args)
-    weights = model.weights
     with torch.inference_mode():
         rgb = torch.linspace(0, 255, 3 * SIZE * SIZE, device=args.device).to(torch.uint8)
         rgb = rgb.view(1, 3, SIZE, SIZE)
-        normalized = (rgb.float() / 255 - model.mean) / model.std
-        tokens = model.backbone(pixel_values=normalized.to(model.backbone.dtype)).last_hidden_state
         logits = model(rgb)
-        if (tokens.shape != (1, 1029, 1024) or logits.shape != (1, 4, SIZE, SIZE)
-                or not torch.isfinite(tokens).all() or not torch.isfinite(logits).all()):
-            raise ValueError(f"Unexpected shapes or non-finite values in {weights.pretraining} forward")
+        if logits.shape != (1, 4, SIZE, SIZE) or not torch.isfinite(logits).all():
+            raise ValueError("Expected finite four-class U-Net logits at the input resolution")
     result = {
-        "model_id": weights.model_id, "pretraining": weights.pretraining, "head": args.head,
+        "model": MODEL, "initialization": INITIALIZATION,
         "device": args.device,
         "device_name": torch.cuda.get_device_name() if args.device == "cuda" else "CPU",
-        "precision": args.precision, "weights_bytes": WEIGHT_SIZE, "weights_sha256": weights.sha256,
-        "modelscope_revision": weights.modelscope_revision, "modelscope_weights_revision": weights.file_revision,
-        "upstream_hugging_face_revision": weights.hf_revision,
-        "upstream_lfs_pointer_git_oid": weights.hf_pointer_oid,
-        "model_dir": str(args.model_dir.resolve()), "license": "DINOv3 License (August 19, 2025)",
-        "backbone_parameters": sum(p.numel() for p in model.backbone.parameters()),
+        "precision": args.precision,
         "trainable_parameters": sum(p.numel() for p in model.parameters() if p.requires_grad),
-        "token_shape": list(tokens.shape), "segmentation_logits_shape": list(logits.shape), "finite": True,
+        "segmentation_logits_shape": list(logits.shape), "finite": True,
     }
-    filename = "model_verification.json" if (args.backbone, args.head) == ("sat493m", "last") else (
-        f"model_verification_{args.backbone}_{args.head}.json")
-    write_json(args.output or ROOT / "runs" / filename, result)
+    write_json(args.output or ROOT / "runs/scratch/model_verification.json", result)
     print(result, flush=True)
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Four-class segmentation with a frozen DINOv3 ViT-L/16")
+    parser = argparse.ArgumentParser(description="Four-class segmentation with U-Net trained from scratch")
     commands = parser.add_subparsers(dest="command", required=True)
     audit_parser = commands.add_parser("audit", help="verify every official synthetic pair and count pixels")
     audit_parser.add_argument("--synthetic", type=Path, default=ROOT / "data/synthetic")
     audit_parser.add_argument("--output", type=Path, default=ROOT / "data/synthetic_audit.json")
     audit_parser.add_argument("--workers", type=positive, default=4)
 
-    verify_parser = commands.add_parser("verify-model", help="verify hashes and run a 512×512 forward")
+    verify_parser = commands.add_parser("verify-model", help="initialize U-Net and verify a finite 512×512 forward")
     model_options(verify_parser)
     verify_parser.add_argument("--output", type=Path)
 
     train_parser = commands.add_parser("train")
     model_options(train_parser)
     synthetic_options(train_parser)
+    train_parser.add_argument("--components", choices=("s", "m", "g", "sm", "sg", "mg", "smg"), default="")
     train_parser.add_argument("--run", type=Path, required=True)
     train_parser.add_argument("--epochs", type=positive, default=1)
     train_parser.add_argument("--save-epoch", type=positive, action="append", default=[],
@@ -103,17 +86,30 @@ def main():
     train_parser.add_argument("--seed", type=int, default=42)
     train_parser.add_argument("--color-jitter", type=float, default=0.0, metavar="STRENGTH",
                               help="Randomize training RGB brightness, contrast and saturation; 0 disables it")
-    continuation = train_parser.add_mutually_exclusive_group()
-    continuation.add_argument("--resume", action="store_true", help="Restore the full state from RUN/last.pt")
-    continuation.add_argument("--init-head", type=Path,
-                              help="Start a new run from a trained head without restoring the optimizer")
+    train_parser.add_argument("--dual-views", action="store_true", help="Train on paired weak/strong RGB views")
+    train_parser.add_argument("--consistency-mode", choices=("none", "pixel", "boundary-pixel", "boundary-margin"),
+                              default="none")
+    train_parser.add_argument("--consistency-weight", type=float, default=0.0,
+                              help="Weight of masked Jensen–Shannon loss in a dual-view run")
+    train_parser.add_argument("--resume", action="store_true", help="Restore this scratch run from RUN/last.pt")
     train_parser.add_argument("--tensorboard-logdir", type=Path, help="write live TensorBoard scalars")
+
+    extend_parser = commands.add_parser("extend", help="extend a completed course run in a separate directory")
+    extend_parser.add_argument("--from-run", type=Path, required=True, help="read-only parent containing last.pt and config.json")
+    extend_parser.add_argument("--run", type=Path, required=True, help="new run directory, separate from the parent")
+    extend_parser.add_argument("--epochs", type=positive, required=True, help="target total epochs, including the parent history")
+    extend_parser.add_argument("--resume", action="store_true", help="resume this extension instead of creating it")
+    extend_parser.add_argument("--synthetic", type=Path, default=ROOT / "data/synthetic")
+    extend_parser.add_argument("--audit", type=Path, default=ROOT / "data/synthetic_audit.json")
+    extend_parser.add_argument("--workers", type=nonnegative, default=6)
+    extend_parser.add_argument("--device", default="cuda", choices=("cpu", "cuda"))
 
     eval_parser = commands.add_parser("evaluate", help="score the labeled synthetic validation split")
     model_options(eval_parser)
     synthetic_options(eval_parser)
     eval_parser.add_argument("--checkpoint", type=Path, required=True)
     eval_parser.add_argument("--output", type=Path, required=True)
+    eval_parser.add_argument("--stress", action="store_true", help="Evaluate a fixed illumination ramp on synthetic validation")
 
     kaggle_parser = commands.add_parser("prepare-kaggle", help="stage only the official real image splits")
     kaggle_parser.add_argument("--archive", type=Path, required=True)
@@ -139,8 +135,6 @@ def main():
     reencode_parser.add_argument("--output", type=Path, required=True)
 
     args = parser.parse_args()
-    if args.command in ("verify-model", "train", "evaluate", "infer") and args.model_dir is None:
-        args.model_dir = ROOT / "models" / f"dinov3-vitl16-pretrain-{args.backbone}"
     if args.command == "audit":
         audit(args.synthetic, args.output, args.workers)
         print(f"Full audit saved to {args.output}", flush=True)
@@ -160,6 +154,10 @@ def main():
         from .inference import reencode
 
         reencode(args)
+    elif args.command == "extend":
+        from .train import extend
+
+        extend(args)
     else:
         from .train import evaluate, train
 
@@ -172,6 +170,12 @@ def main():
                 parser.error("--weight-decay must be nonnegative and finite")
             if not 0 <= args.dice_weight < float("inf"):
                 parser.error("--dice-weight must be nonnegative and finite")
+            if not 0 <= args.consistency_weight < float("inf"):
+                parser.error("--consistency-weight must be nonnegative and finite")
+            if args.consistency_weight and not args.dual_views:
+                parser.error("--consistency-weight requires --dual-views")
+            if bool(args.consistency_weight) != (args.consistency_mode != "none"):
+                parser.error("Use a positive --consistency-weight exactly when --consistency-mode is active")
             if any(index > args.epochs for index in args.save_epoch):
                 parser.error("--save-epoch cannot exceed --epochs")
             train(args)

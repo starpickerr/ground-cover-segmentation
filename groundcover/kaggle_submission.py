@@ -16,14 +16,11 @@ from urllib.parse import urlsplit
 
 import requests
 
-from . import ROOT
+from . import COURSE_EXPERIMENT, INITIALIZATION, MODEL, ROOT
 
 URL = "https://www.kaggle.com/mcp"
 COMPETITION = "ground-cover-segmentation-challenge-by-duality-ai-lunate-ai"
-CORRECTED_BASELINE = ROOT / "runs/rle-c-rescore/baseline/submission.csv"
-COURSE_SHA = "8a7e9123494bd747a4bc691ef0afd8e062e97f967abb7e7650bbe1bdd3504743"
 COURSE_REVISION = "809a459b5cdff5b73586d15b93bd26682a7d71eb"
-ALLOWED_SOURCES = ("falconeditor", "falconcloud", "vibe-sim")
 COLUMNS = ["id", "class", "predicted"]
 SCORE_FIELDS = ("submission_id", "status", "submitted_at", "public_score", "private_score")
 
@@ -83,7 +80,8 @@ def record_experiment(args, config, training_source, digest):
 def export_scores(ledger):
     ledger.mkdir(parents=True, exist_ok=True)
     path = ledger / "experiment_scores.csv"
-    columns = ("run_id", "experiment", "training_source", "checkpoint_epoch", "rle_order", "head_type", "inference_tta",
+    columns = ("run_id", "experiment", "training_source", "checkpoint_epoch", "rle_order", "model",
+               "initialization", "views_per_image", "consistency_weight", "inference_tta",
                "synthetic_mean_dice", "synthetic_dice_other", "synthetic_dice_buildings",
                "synthetic_dice_water", "synthetic_dice_trees", *SCORE_FIELDS,
                "recorded_at", "prediction_sha256", "experiment_record")
@@ -98,7 +96,8 @@ def export_scores(ledger):
             dice = validation.get("dice_by_class", {})
             row = {key: experiment.get(key) for key in columns}
             row["rle_order"] = experiment.get("rle_order", "F")
-            row["head_type"] = experiment["model_config"].get("head_type", "last")
+            for key in ("model", "initialization", "views_per_image", "consistency_weight"):
+                row[key] = experiment["model_config"].get(key)
             row["inference_tta"] = experiment.get("inference_tta", "none")
             row.update({key: scores.get(key) for key in SCORE_FIELDS})
             row.update(synthetic_mean_dice=validation.get("mean_dice"),
@@ -127,8 +126,15 @@ def validate(csv_path, official, rle_order="F"):
     order = [(f"{name}_{label}", str(label)) for name in pixels for label in range(4)]
     if len(pixels) != 946:
         raise ValueError("Expected all 946 official test images")
+    # Each nonempty run consumes at least one pixel and has two integers plus spaces.
+    largest_image = max(pixels.values())
+    rle_field_limit = 2 * largest_image * (len(str(largest_image)) + 1)
     intervals = []
-    with csv_path.open(newline="", encoding="utf-8-sig") as stream:
+    with csv_path.open(newline="", encoding="utf-8-sig") as stream, ExitStack() as cleanup:
+        previous_limit = csv.field_size_limit()
+        if rle_field_limit > previous_limit:
+            csv.field_size_limit(rle_field_limit)
+            cleanup.callback(csv.field_size_limit, previous_limit)
         rows = csv.DictReader(stream)
         if rows.fieldnames != COLUMNS:
             raise ValueError(f"Expected columns {COLUMNS}")
@@ -347,7 +353,7 @@ def submit(client, args, record, record_path):
         save(record_path, record)
         result = client.call("submit_to_competition", {
             "competitionName": COMPETITION, "blobFileTokens": upload["token"],
-            "submissionDescription": f"course-eval {record['experiment']} sha256:{digest}",
+            "submissionDescription": f"course-eval {record['experiment']} training={record['training_source']} sha256:{digest}",
             "hasSubmissionDescription": True})
         if not result.get("ref"):
             raise RuntimeError("Kaggle did not return a submission ID; do not automatically retry")
@@ -383,15 +389,13 @@ def score(client, args, record, path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("check", "tools", "submit", "status", "export"))
-    default_csv = CORRECTED_BASELINE if CORRECTED_BASELINE.is_file() else ROOT / "runs/real_test/submission.csv"
-    parser.add_argument("--csv", type=Path, default=default_csv)
+    parser.add_argument("--csv", type=Path)
     parser.add_argument("--official", type=Path, default=ROOT / "data/kaggle/official")
-    parser.add_argument("--config", type=Path, default=ROOT / "runs/baseline/config.json")
-    parser.add_argument("--ledger", type=Path, default=ROOT / "runs/kaggle_submissions")
+    parser.add_argument("--config", type=Path)
+    parser.add_argument("--ledger", type=Path, default=ROOT / "runs/scratch/kaggle_submissions")
     parser.add_argument("--run-id", help="Label for this experiment; reuse it when refreshing the same run")
     parser.add_argument("--rle-order", choices=("F", "C"),
-                        help="Override the legacy F assumption for a CSV without inference metadata")
-    parser.add_argument("--training-source", choices=("syntheworld", *ALLOWED_SOURCES), default="syntheworld")
+                        help="Require this order to match the inference metadata")
     parser.add_argument("--transport", choices=("auto", "mcp", "sdk"), default="auto")
     parser.add_argument("--wait-seconds", type=int, default=0)
     args = parser.parse_args()
@@ -408,19 +412,23 @@ def main():
         print(export_scores(args.ledger))
         return 0
 
-    digest = sha256(args.csv)
-    if args.run_id is None and args.csv.resolve() == CORRECTED_BASELINE.resolve():
-        args.run_id = "baseline-rle-c"
-    inference = args.csv.resolve().with_name("inference.json")
-    inferred_order = json.loads(inference.read_text()).get("rle_order") if inference.is_file() else None
-    if inferred_order not in (None, "C", "F"):
-        parser.error("Invalid RLE order in inference metadata")
-    if args.rle_order and inferred_order and args.rle_order != inferred_order:
-        parser.error("--rle-order differs from the inference metadata")
-    args.rle_order = args.rle_order or inferred_order or "F"
+    if args.csv is None or args.config is None:
+        parser.error("check, submit, and status require --csv and --config")
     config = json.loads(args.config.read_text())
-    training_source = ("syntheworld" if digest == COURSE_SHA or config.get("data_revision") == COURSE_REVISION
-                       else args.training_source)
+    if (config.get("experiment"), config.get("model"), config.get("initialization"), config.get("data_revision")) != (
+        COURSE_EXPERIMENT, MODEL, INITIALIZATION, COURSE_REVISION
+    ):
+        parser.error("Only full-data, randomly initialized U-Net runs are eligible for this course workflow")
+    inference = json.loads(args.csv.resolve().with_name("inference.json").read_text())
+    inferred_order = inference.get("rle_order")
+    if (inference.get("model_setup") != config or inference.get("split") != "real_test"
+            or inferred_order not in ("C", "F")):
+        parser.error("Inference metadata must match the scratch config, real_test split and valid RLE order")
+    if args.rle_order and args.rle_order != inferred_order:
+        parser.error("--rle-order differs from the inference metadata")
+    args.rle_order = inferred_order
+    digest = sha256(args.csv)
+    training_source = "syntheworld"
     args.ledger.mkdir(parents=True, exist_ok=True)
     path = args.ledger / f"{digest}.json"
     with (args.ledger / f"{digest}.lock").open("a") as lock:
@@ -439,14 +447,6 @@ def main():
             record["status"] = "validated"
         if record.get("training_source") == "syntheworld":
             record["training_data_eligibility"] = "ineligible_training_data"
-        if digest == COURSE_SHA:
-            record["model"] = "DINOv3 ViT-L/16 SAT-493M + Linear Head"
-            metrics = json.loads((ROOT / "runs/baseline/metrics.json").read_text())
-            validation = metrics["epochs"][0]["synthetic_validation"]
-            record["local_validation"] = {
-                "dataset": "SyntheWorld validation", "pairs": validation["pairs"],
-                "mean_dice": validation["mean_dice"], "dice_by_class": validation["dice_by_class"],
-            }
         save(path, record)
         experiment_path, experiment = record_experiment(args, config, training_source, digest)
         try:

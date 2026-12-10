@@ -1,0 +1,500 @@
+Epoch 1/25 | scratch_course_segmentation | {'train': 24080, 'val': 6020}
+train 100/1505 batches | CE 0.98131 | 68.6s
+train 200/1505 batches | CE 0.84938 | 136.0s
+train 300/1505 batches | CE 0.76413 | 203.8s
+train 400/1505 batches | CE 0.69877 | 271.7s
+train 500/1505 batches | CE 0.64843 | 339.6s
+train 600/1505 batches | CE 0.60655 | 407.4s
+train 700/1505 batches | CE 0.57182 | 475.3s
+train 800/1505 batches | CE 0.54403 | 543.2s
+train 900/1505 batches | CE 0.51923 | 611.1s
+train 1000/1505 batches | CE 0.49792 | 679.0s
+train 1100/1505 batches | CE 0.47960 | 746.9s
+train 1200/1505 batches | CE 0.46361 | 814.8s
+train 1300/1505 batches | CE 0.44966 | 882.7s
+train 1400/1505 batches | CE 0.43693 | 950.6s
+train 1500/1505 batches | CE 0.42524 | 1018.5s
+val 100/377 batches | CE 0.26714 | 16.2s
+val 200/377 batches | CE 0.26968 | 31.9s
+val 300/377 batches | CE 0.26352 | 47.7s
+{"epoch": 1, "synthetic_train": {"pairs": 24080, "valid_pixels": 6311053016, "cross_entropy": 0.4247232438496283, "seconds": 1021.8542187199928, "soft_dice_loss": 0.2840070182794334, "objective": 0.49572499841948664, "last_learning_rate": 0.0002993555795807641, "mean_dice": 0.8411674956464412, "pixel_accuracy": 0.8429370166140274, "dice_by_class": {"Other": 0.8246104397660821, "Buildings": 0.8644950890524679, "Water": 0.8261256363916345, "Trees": 0.8494388173755807}, "confusion_matrix": [[2138971645, 146588806, 6563802, 303593223], [234090392, 1461605149, 1249208, 41790328], [15291497, 4190646, 73924304, 2036234], [203764462, 30287961, 1786256, 1645319103]], "peak_allocated_gpu_mib": 26059.7}, "synthetic_validation": {"pairs": 6020, "valid_pixels": 1577774888, "cross_entropy": 0.2563975083370702, "seconds": 59.78395726857707, "objective": 0.2563975083370702, "mean_dice": 0.9080452524422192, "pixel_accuracy": 0.8992235424652036, "dice_by_class": {"Other": 0.8874251373280072, "Buildings": 0.929798501152217, "Water": 0.928010219551525, "Trees": 0.8869471517371278}, "confusion_matrix": [[589691834, 15517431, 217873, 44096595], [34713949, 392702158, 12546, 3941864], [2731790, 57713, 21546764, 210408], [52333804, 5055969, 112622, 414831568]], "boundary_width_pixels": 2, "mean_boundary_iou": 0.33716135419742566, "boundary_iou_by_class": {"Other": 0.3626834331554273, "Buildings": 0.4348867051050934, "Water": 0.25718490381484405, "Trees": 0.293890374714338}}}
+Epoch 2/25 | scratch_course_segmentation | {'train': 24080, 'val': 6020}
+train 100/1505 batches | CE 0.24764 | 68.7s
+train 200/1505 batches | CE 0.24486 | 136.6s
+train 300/1505 batches | CE 0.24493 | 204.5s
+train 400/1505 batches | CE 0.24516 | 272.4s
+train 500/1505 batches | CE 0.24328 | 340.4s
+train 600/1505 batches | CE 0.24109 | 408.3s
+train 700/1505 batches | CE 0.23909 | 476.2s
+train 800/1505 batches | CE 0.23759 | 544.1s
+train 900/1505 batches | CE 0.23560 | 612.1s
+train 1000/1505 batches | CE 0.23348 | 680.0s
+train 1100/1505 batches | CE 0.23143 | 747.9s
+train 1200/1505 batches | CE 0.23010 | 815.9s
+train 1300/1505 batches | CE 0.22855 | 883.8s
+train 1400/1505 batches | CE 0.22706 | 951.8s
+train 1500/1505 batches | CE 0.22570 | 1019.7s
+val 100/377 batches | CE 0.20629 | 16.1s
+val 200/377 batches | CE 0.20900 | 31.9s
+val 300/377 batches | CE 0.20460 | 47.6s
+{"epoch": 2, "synthetic_train": {"pairs": 24080, "valid_pixels": 6311053016, "cross_entropy": 0.22562755053751873, "seconds": 1023.128713618964, "soft_dice_loss": 0.11353924490852026, "objective": 0.2540123617646488, "last_learning_rate": 0.00029650058987777477, "mean_dice": 0.9243702989078856, "pixel_accuracy": 0.9138427709890118, "dice_by_class": {"Other": 0.9012455769124149, "Buildings": 0.9415537493258336, "Water": 0.950748969442787, "Trees": 0.9039328999505069}, "confusion_matrix": [[2300017907, 71608286, 3378766, 220712517], [92140268, 1625341723, 248430, 21004656], [3869488, 225557, 90523944, 823692], [112341840, 16556567, 832773, 1751426602]], "peak_allocated_gpu_mib": 26059.7}, "synthetic_validation": {"pairs": 6020, "valid_pixels": 1577774888, "cross_entropy": 0.20005806668029566, "seconds": 59.64558974374086, "objective": 0.20005806668029566, "mean_dice": 0.9307904353683897, "pixel_accuracy": 0.9223392925493183, "dice_by_class": {"Other": 0.9116241798940594, "Buildings": 0.9468436310153138, "Water": 0.9510719824367463, "Trees": 0.9136219481274392}, "confusion_matrix": [[589992815, 12998797, 292206, 46239915], [24610471, 403462258, 13482, 3284306], [1473261, 101066, 22621356, 350992], [28777004, 4293104, 96510, 439167345]], "boundary_width_pixels": 2, "mean_boundary_iou": 0.42785810951487435, "boundary_iou_by_class": {"Other": 0.45624414228076715, "Buildings": 0.5062419504029975, "Water": 0.40462430424673956, "Trees": 0.3443220411289931}}}
+Epoch 3/25 | scratch_course_segmentation | {'train': 24080, 'val': 6020}
+train 100/1505 batches | CE 0.20061 | 68.9s
+train 200/1505 batches | CE 0.20002 | 136.8s
+train 300/1505 batches | CE 0.19879 | 204.7s
+train 400/1505 batches | CE 0.19807 | 272.5s
+train 500/1505 batches | CE 0.19792 | 340.4s
+train 600/1505 batches | CE 0.19625 | 408.3s
+train 700/1505 batches | CE 0.19518 | 476.1s
+train 800/1505 batches | CE 0.19400 | 543.9s
+train 900/1505 batches | CE 0.19376 | 611.8s
+train 1000/1505 batches | CE 0.19261 | 679.6s
+train 1100/1505 batches | CE 0.19219 | 747.4s
+train 1200/1505 batches | CE 0.19211 | 815.3s
+train 1300/1505 batches | CE 0.19132 | 883.1s
+train 1400/1505 batches | CE 0.19045 | 950.9s
+train 1500/1505 batches | CE 0.18970 | 1018.8s
+val 100/377 batches | CE 0.16825 | 16.1s
+val 200/377 batches | CE 0.17055 | 31.9s
+val 300/377 batches | CE 0.16764 | 47.6s
+{"epoch": 3, "synthetic_train": {"pairs": 24080, "valid_pixels": 6311053016, "cross_entropy": 0.18963731620393665, "seconds": 1022.1486973692663, "soft_dice_loss": 0.0917466503745121, "objective": 0.21257397879756468, "last_learning_rate": 0.00029140893870233683, "mean_dice": 0.9377165422712023, "pixel_accuracy": 0.9278606316813105, "dice_by_class": {"Other": 0.9172374452465718, "Buildings": 0.9538803890600385, "Water": 0.962862278224491, "Trees": 0.9168860565537078}, "confusion_matrix": [[2342090054, 56724516, 2606938, 194295968], [71486262, 1649746782, 146941, 17355092], [2892440, 129819, 91765769, 654653], [94648571, 13686134, 648044, 1772175033]], "peak_allocated_gpu_mib": 26059.7}, "synthetic_validation": {"pairs": 6020, "valid_pixels": 1577774888, "cross_entropy": 0.16394786248809912, "seconds": 59.621149809099734, "objective": 0.16394786248809912, "mean_dice": 0.9459579229512828, "pixel_accuracy": 0.9360309916404247, "dice_by_class": {"Other": 0.9267546214882848, "Buildings": 0.9595927342005536, "Water": 0.9721279577992183, "Trees": 0.9253563783170745}, "confusion_matrix": [[594144290, 14780228, 429696, 40169519], [13442899, 414857468, 18200, 3051950], [585402, 32654, 23786563, 142056], [24507781, 3612341, 155969, 444057872]], "boundary_width_pixels": 2, "mean_boundary_iou": 0.49205888440754, "boundary_iou_by_class": {"Other": 0.5120616156083444, "Buildings": 0.5656036124621298, "Water": 0.5087021519170207, "Trees": 0.3818681576426649}}}
+Epoch 4/25 | scratch_course_segmentation | {'train': 24080, 'val': 6020}
+train 100/1505 batches | CE 0.17438 | 68.8s
+train 200/1505 batches | CE 0.17385 | 136.8s
+train 300/1505 batches | CE 0.17507 | 204.7s
+train 400/1505 batches | CE 0.17542 | 272.6s
+train 500/1505 batches | CE 0.17458 | 340.5s
+train 600/1505 batches | CE 0.17492 | 408.4s
+train 700/1505 batches | CE 0.17427 | 476.3s
+train 800/1505 batches | CE 0.17384 | 544.2s
+train 900/1505 batches | CE 0.17318 | 612.1s
+train 1000/1505 batches | CE 0.17268 | 680.0s
+train 1100/1505 batches | CE 0.17231 | 747.8s
+train 1200/1505 batches | CE 0.17234 | 815.7s
+train 1300/1505 batches | CE 0.17156 | 883.6s
+train 1400/1505 batches | CE 0.17103 | 951.5s
+train 1500/1505 batches | CE 0.17052 | 1019.4s
+val 100/377 batches | CE 0.15688 | 16.1s
+val 200/377 batches | CE 0.15887 | 31.8s
+val 300/377 batches | CE 0.15618 | 47.6s
+{"epoch": 4, "synthetic_train": {"pairs": 24080, "valid_pixels": 6311053016, "cross_entropy": 0.1705346266140446, "seconds": 1022.8189501399174, "soft_dice_loss": 0.08085355779087074, "objective": 0.19074801606176228, "last_learning_rate": 0.0002841625559226995, "mean_dice": 0.9447819704924457, "pixel_accuracy": 0.9353124252062217, "dice_by_class": {"Other": 0.9258471321780274, "Buildings": 0.960318880058405, "Water": 0.9692189958556819, "Trees": 0.9237428738776684}, "confusion_matrix": [[2366099432, 48394530, 2097532, 179125982], [60889947, 1662086414, 121860, 15636856], [2378847, 105751, 92367619, 590464], [86124021, 12208452, 572472, 1782252837]], "peak_allocated_gpu_mib": 26059.7}, "synthetic_validation": {"pairs": 6020, "valid_pixels": 1577774888, "cross_entropy": 0.15280856569013127, "seconds": 59.583344815764576, "objective": 0.15280856569013127, "mean_dice": 0.9497494774083015, "pixel_accuracy": 0.9404253396888897, "dice_by_class": {"Other": 0.9317677086782992, "Buildings": 0.9641479246450853, "Water": 0.9738398645000901, "Trees": 0.9292424118097318}, "confusion_matrix": [[600222498, 9115272, 429403, 39756560], [15722267, 412257580, 29151, 3361519], [534902, 22011, 23850540, 139222], [22348820, 2409577, 126699, 447448867]], "boundary_width_pixels": 2, "mean_boundary_iou": 0.5207395612670167, "boundary_iou_by_class": {"Other": 0.5378273140222303, "Buildings": 0.6053285287167269, "Water": 0.5422174493395902, "Trees": 0.39758495298951946}}}
+Epoch 5/25 | scratch_course_segmentation | {'train': 24080, 'val': 6020}
+train 100/1505 batches | CE 0.16313 | 68.6s
+train 200/1505 batches | CE 0.16380 | 136.4s
+train 300/1505 batches | CE 0.16155 | 204.3s
+train 400/1505 batches | CE 0.16184 | 272.2s
+train 500/1505 batches | CE 0.16133 | 340.0s
+train 600/1505 batches | CE 0.16039 | 407.9s
+train 700/1505 batches | CE 0.16300 | 475.8s
+train 800/1505 batches | CE 0.16529 | 543.7s
+train 900/1505 batches | CE 0.16450 | 611.5s
+train 1000/1505 batches | CE 0.16376 | 679.5s
+train 1100/1505 batches | CE 0.16270 | 747.5s
+train 1200/1505 batches | CE 0.16189 | 815.4s
+train 1300/1505 batches | CE 0.16122 | 883.2s
+train 1400/1505 batches | CE 0.16062 | 951.0s
+train 1500/1505 batches | CE 0.16016 | 1018.8s
+val 100/377 batches | CE 0.14681 | 16.1s
+val 200/377 batches | CE 0.14936 | 31.9s
+val 300/377 batches | CE 0.14691 | 47.6s
+{"epoch": 5, "synthetic_train": {"pairs": 24080, "valid_pixels": 6311053016, "cross_entropy": 0.160136636286221, "seconds": 1022.2240507937968, "soft_dice_loss": 0.07534026663318288, "objective": 0.1789717029445167, "last_learning_rate": 0.0002748780432395611, "mean_dice": 0.9485309688781589, "pixel_accuracy": 0.9393848059856007, "dice_by_class": {"Other": 0.9305644727196872, "Buildings": 0.9636889713629795, "Water": 0.9722443728163285, "Trees": 0.9276260586136409}, "confusion_matrix": [[2379496715, 44088291, 1880333, 170252137], [55248968, 1668615522, 155668, 14714919], [2078694, 138760, 92694199, 531028], [81551334, 11397587, 507984, 1787700877]], "peak_allocated_gpu_mib": 26059.7}, "synthetic_validation": {"pairs": 6020, "valid_pixels": 1577774888, "cross_entropy": 0.1438453916867084, "seconds": 59.58181999437511, "objective": 0.1438453916867084, "mean_dice": 0.9531456896187821, "pixel_accuracy": 0.9440654369192876, "dice_by_class": {"Other": 0.9359508752922668, "Buildings": 0.9672705891670129, "Water": 0.9767919625306392, "Trees": 0.9325693314852094}, "confusion_matrix": [[598319983, 9594435, 322162, 41287153], [12378143, 415214034, 14339, 3764001], [541676, 18999, 23867916, 118084], [17765069, 2329171, 118917, 452120806]], "boundary_width_pixels": 2, "mean_boundary_iou": 0.536742575045146, "boundary_iou_by_class": {"Other": 0.5578937882645022, "Buildings": 0.6249148694293013, "Water": 0.5655438338364476, "Trees": 0.39861780865033275}}}
+Epoch 6/25 | scratch_course_segmentation | {'train': 24080, 'val': 6020}
+train 100/1505 batches | CE 0.14783 | 68.7s
+train 200/1505 batches | CE 0.14933 | 136.5s
+train 300/1505 batches | CE 0.14926 | 204.3s
+train 400/1505 batches | CE 0.14899 | 272.2s
+train 500/1505 batches | CE 0.15019 | 340.0s
+train 600/1505 batches | CE 0.15011 | 407.8s
+train 700/1505 batches | CE 0.14981 | 475.7s
+train 800/1505 batches | CE 0.14975 | 543.6s
+train 900/1505 batches | CE 0.14991 | 611.4s
+train 1000/1505 batches | CE 0.15052 | 679.3s
+train 1100/1505 batches | CE 0.15033 | 747.2s
+train 1200/1505 batches | CE 0.14981 | 815.0s
+train 1300/1505 batches | CE 0.14931 | 882.9s
+train 1400/1505 batches | CE 0.14892 | 950.8s
+train 1500/1505 batches | CE 0.14856 | 1018.6s
+val 100/377 batches | CE 0.13675 | 16.2s
+val 200/377 batches | CE 0.13912 | 31.9s
+val 300/377 batches | CE 0.13721 | 47.6s
+{"epoch": 6, "synthetic_train": {"pairs": 24080, "valid_pixels": 6311053016, "cross_entropy": 0.1485393532334652, "seconds": 1022.0410125479102, "soft_dice_loss": 0.06924787130324081, "objective": 0.16585132105927541, "last_learning_rate": 0.00026370479794560306, "mean_dice": 0.9527878766142973, "pixel_accuracy": 0.9438518996589585, "dice_by_class": {"Other": 0.9356947752223188, "Buildings": 0.9674293404084179, "Water": 0.9761505953339269, "Trees": 0.9318767954925254}, "confusion_matrix": [[2393804618, 39412093, 1594626, 160906139], [49037303, 1675881348, 106895, 13709531], [1821931, 91038, 93045150, 484562], [76254313, 10487683, 447524, 1793968262]], "peak_allocated_gpu_mib": 26059.7}, "synthetic_validation": {"pairs": 6020, "valid_pixels": 1577774888, "cross_entropy": 0.13440543440246305, "seconds": 59.57526936382055, "objective": 0.13440543440246305, "mean_dice": 0.9557131465522573, "pixel_accuracy": 0.94788743779271, "dice_by_class": {"Other": 0.9404135046962857, "Buildings": 0.970167380503522, "Water": 0.9757587646778578, "Trees": 0.9365129363313633}, "confusion_matrix": [[603502091, 9000769, 320078, 36700795], [11161646, 417614677, 9455, 2584739], [605174, 24073, 23780694, 136734], [18689756, 2902597, 86076, 450655534]], "boundary_width_pixels": 2, "mean_boundary_iou": 0.5547528546527055, "boundary_iou_by_class": {"Other": 0.5818418697824278, "Buildings": 0.6436027559400243, "Water": 0.5671198016339668, "Trees": 0.4264469912544032}}}
+Epoch 7/25 | scratch_course_segmentation | {'train': 24080, 'val': 6020}
+train 100/1505 batches | CE 0.14307 | 68.9s
+train 200/1505 batches | CE 0.14179 | 136.7s
+train 300/1505 batches | CE 0.14321 | 204.7s
+train 400/1505 batches | CE 0.14257 | 272.5s
+train 500/1505 batches | CE 0.14289 | 340.4s
+train 600/1505 batches | CE 0.14256 | 408.3s
+train 700/1505 batches | CE 0.14223 | 476.2s
+train 800/1505 batches | CE 0.14177 | 544.1s
+train 900/1505 batches | CE 0.14178 | 612.0s
+train 1000/1505 batches | CE 0.14134 | 679.9s
+train 1100/1505 batches | CE 0.14166 | 747.8s
+train 1200/1505 batches | CE 0.14155 | 815.6s
+train 1300/1505 batches | CE 0.14140 | 883.5s
+train 1400/1505 batches | CE 0.14125 | 951.4s
+train 1500/1505 batches | CE 0.14097 | 1019.3s
+val 100/377 batches | CE 0.13052 | 16.2s
+val 200/377 batches | CE 0.13245 | 31.9s
+val 300/377 batches | CE 0.13043 | 47.7s
+{"epoch": 7, "synthetic_train": {"pairs": 24080, "valid_pixels": 6311053016, "cross_entropy": 0.1409426369737614, "seconds": 1022.6907922783867, "soft_dice_loss": 0.06508654714141603, "objective": 0.1572142737591154, "last_learning_rate": 0.0002508226089704491, "mean_dice": 0.9557220640560563, "pixel_accuracy": 0.9468062968019916, "dice_by_class": {"Other": 0.9391079686503334, "Buildings": 0.96985862202429, "Water": 0.9792507862525106, "Trees": 0.9346708792970911}, "confusion_matrix": [[2403307516, 36477870, 1387125, 154544965], [44830161, 1680816635, 61781, 13026500], [1573231, 53221, 93354217, 462012], [72848952, 10023693, 418770, 1797866367]], "peak_allocated_gpu_mib": 26059.7}, "synthetic_validation": {"pairs": 6020, "valid_pixels": 1577774888, "cross_entropy": 0.12772983012140735, "seconds": 59.720805609133095, "objective": 0.12772983012140735, "mean_dice": 0.9588776602569468, "pixel_accuracy": 0.9503330604410025, "dice_by_class": {"Other": 0.9432422414266253, "Buildings": 0.9720776701772128, "Water": 0.9813168862129659, "Trees": 0.9388738432109834}, "confusion_matrix": [[606621329, 7289252, 207610, 35405542], [11496378, 416728834, 16710, 3128595], [475325, 8787, 23957632, 104931], [18130399, 2000834, 98887, 452103843]], "boundary_width_pixels": 2, "mean_boundary_iou": 0.5810864798046145, "boundary_iou_by_class": {"Other": 0.5970567077168979, "Buildings": 0.6634000114315013, "Water": 0.6165972747768168, "Trees": 0.4472919252932419}}}
+Epoch 8/25 | scratch_course_segmentation | {'train': 24080, 'val': 6020}
+train 100/1505 batches | CE 0.17790 | 68.9s
+train 200/1505 batches | CE 0.16582 | 136.8s
+train 300/1505 batches | CE 0.15649 | 204.7s
+train 400/1505 batches | CE 0.15164 | 272.6s
+train 500/1505 batches | CE 0.14863 | 340.5s
+train 600/1505 batches | CE 0.14652 | 408.4s
+train 700/1505 batches | CE 0.14483 | 476.3s
+train 800/1505 batches | CE 0.14387 | 544.2s
+train 900/1505 batches | CE 0.14226 | 612.1s
+train 1000/1505 batches | CE 0.14134 | 680.0s
+train 1100/1505 batches | CE 0.14129 | 747.9s
+train 1200/1505 batches | CE 0.14059 | 815.8s
+train 1300/1505 batches | CE 0.14002 | 883.7s
+train 1400/1505 batches | CE 0.13951 | 951.6s
+train 1500/1505 batches | CE 0.13878 | 1019.5s
+val 100/377 batches | CE 0.12513 | 16.2s
+val 200/377 batches | CE 0.12711 | 31.9s
+val 300/377 batches | CE 0.12539 | 47.7s
+{"epoch": 8, "synthetic_train": {"pairs": 24080, "valid_pixels": 6311053016, "cross_entropy": 0.13877410563928305, "seconds": 1022.8666004850529, "soft_dice_loss": 0.06432594033464452, "objective": 0.1548555907229442, "last_learning_rate": 0.00023643876389314384, "mean_dice": 0.9560917730589868, "pixel_accuracy": 0.947633760774606, "dice_by_class": {"Other": 0.9401038681272065, "Buildings": 0.970336664989377, "Water": 0.9782486191140017, "Trees": 0.9356779400053619}, "confusion_matrix": [[2406397491, 35855853, 1402646, 152061486], [44046667, 1681672682, 103496, 12912232], [1614093, 90252, 93257424, 480912], [71653248, 9809464, 455763, 1799239307]], "peak_allocated_gpu_mib": 26059.7}, "synthetic_validation": {"pairs": 6020, "valid_pixels": 1577774888, "cross_entropy": 0.12294198085266553, "seconds": 59.66757788462564, "objective": 0.12294198085266553, "mean_dice": 0.9605887991632583, "pixel_accuracy": 0.9522397766797261, "dice_by_class": {"Other": 0.9454647000463617, "Buildings": 0.9736622095937383, "Water": 0.9825866363063165, "Trees": 0.9406416507066169}, "confusion_matrix": [[608273830, 6941971, 246770, 34061162], [10681767, 417812655, 16080, 2860015], [374814, 11641, 24050440, 109780], [17865138, 2092386, 93357, 452283082]], "boundary_width_pixels": 2, "mean_boundary_iou": 0.5942016150773825, "boundary_iou_by_class": {"Other": 0.6083097205136926, "Buildings": 0.674094874017136, "Water": 0.6384576332777564, "Trees": 0.45594423250094485}}}
+Epoch 9/25 | scratch_course_segmentation | {'train': 24080, 'val': 6020}
+train 100/1505 batches | CE 0.13110 | 68.7s
+train 200/1505 batches | CE 0.13143 | 136.7s
+train 300/1505 batches | CE 0.13131 | 204.7s
+train 400/1505 batches | CE 0.13091 | 272.6s
+train 500/1505 batches | CE 0.13124 | 340.6s
+train 600/1505 batches | CE 0.13184 | 408.6s
+train 700/1505 batches | CE 0.13249 | 476.6s
+train 800/1505 batches | CE 0.13204 | 544.6s
+train 900/1505 batches | CE 0.13377 | 612.5s
+train 1000/1505 batches | CE 0.13473 | 680.5s
+train 1100/1505 batches | CE 0.13453 | 748.5s
+train 1200/1505 batches | CE 0.13419 | 816.4s
+train 1300/1505 batches | CE 0.13390 | 884.4s
+train 1400/1505 batches | CE 0.13370 | 952.4s
+train 1500/1505 batches | CE 0.13334 | 1020.4s
+val 100/377 batches | CE 0.12218 | 16.1s
+val 200/377 batches | CE 0.12431 | 31.8s
+val 300/377 batches | CE 0.12271 | 47.6s
+{"epoch": 9, "synthetic_train": {"pairs": 24080, "valid_pixels": 6311053016, "cross_entropy": 0.13334200818354366, "seconds": 1023.7816524277441, "soft_dice_loss": 0.0616297629956607, "objective": 0.14874944893245884, "last_learning_rate": 0.000220784713473273, "mean_dice": 0.958034291096244, "pixel_accuracy": 0.9497078629833523, "dice_by_class": {"Other": 0.9424406473819037, "Buildings": 0.9721698820576286, "Water": 0.9798955704644448, "Trees": 0.9376310644809991}, "confusion_matrix": [[2412867801, 33527466, 1326933, 147995276], [41124556, 1685282901, 101529, 12226091], [1510825, 65295, 93427542, 439019], [69245671, 9443594, 390088, 1802078429]], "peak_allocated_gpu_mib": 26059.7}, "synthetic_validation": {"pairs": 6020, "valid_pixels": 1577774888, "cross_entropy": 0.12035779343859097, "seconds": 59.54436313221231, "objective": 0.12035779343859097, "mean_dice": 0.96130754545236, "pixel_accuracy": 0.9531931363835979, "dice_by_class": {"Other": 0.9464446917487244, "Buildings": 0.9744531231476775, "Water": 0.9826205017176008, "Trees": 0.9417118651954373}, "confusion_matrix": [[608530400, 7121173, 214696, 33657464], [10051429, 418822387, 12973, 2483728], [413176, 13702, 24009001, 110796], [17410393, 2277218, 83946, 452562406]], "boundary_width_pixels": 2, "mean_boundary_iou": 0.598329202492208, "boundary_iou_by_class": {"Other": 0.616489366304823, "Buildings": 0.6804395779619782, "Water": 0.6369351150340347, "Trees": 0.4594527506679963}}}
+Epoch 10/25 | scratch_course_segmentation | {'train': 24080, 'val': 6020}
+train 100/1505 batches | CE 0.12702 | 68.9s
+train 200/1505 batches | CE 0.12636 | 136.7s
+train 300/1505 batches | CE 0.12647 | 204.6s
+train 400/1505 batches | CE 0.12699 | 272.5s
+train 500/1505 batches | CE 0.12700 | 340.3s
+train 600/1505 batches | CE 0.12742 | 408.2s
+train 700/1505 batches | CE 0.12713 | 476.1s
+train 800/1505 batches | CE 0.12681 | 544.0s
+train 900/1505 batches | CE 0.12680 | 611.8s
+train 1000/1505 batches | CE 0.12673 | 679.7s
+train 1100/1505 batches | CE 0.12675 | 747.6s
+train 1200/1505 batches | CE 0.12654 | 815.4s
+train 1300/1505 batches | CE 0.12725 | 883.3s
+train 1400/1505 batches | CE 0.12784 | 951.2s
+train 1500/1505 batches | CE 0.12776 | 1019.0s
+val 100/377 batches | CE 0.12215 | 16.3s
+val 200/377 batches | CE 0.12411 | 32.0s
+val 300/377 batches | CE 0.12238 | 47.8s
+{"epoch": 10, "synthetic_train": {"pairs": 24080, "valid_pixels": 6311053016, "cross_entropy": 0.12776639094331607, "seconds": 1022.4333474058658, "soft_dice_loss": 0.05857636202725298, "objective": 0.14241048145012933, "last_learning_rate": 0.00020411234737182786, "mean_dice": 0.9601819209593982, "pixel_accuracy": 0.9517256199199072, "dice_by_class": {"Other": 0.9447368922898293, "Buildings": 0.9740479224806303, "Water": 0.9825835908888277, "Trees": 0.9393592781783059}, "confusion_matrix": [[2419118654, 31206314, 1164486, 144228022], [37933021, 1689072139, 50466, 11679451], [1289808, 37478, 93699043, 416352], [67194744, 9098967, 363063, 1804501008]], "peak_allocated_gpu_mib": 26059.7}, "synthetic_validation": {"pairs": 6020, "valid_pixels": 1577774888, "cross_entropy": 0.11990300611189757, "seconds": 59.77910484094173, "objective": 0.11990300611189757, "mean_dice": 0.961235879993307, "pixel_accuracy": 0.9534408054287653, "dice_by_class": {"Other": 0.9467698832278943, "Buildings": 0.9746000054842545, "Water": 0.9814979085893717, "Trees": 0.9420757226717075}, "confusion_matrix": [[610147323, 6030842, 334826, 33010742], [11094538, 417686640, 21807, 2567532], [331321, 14712, 24084801, 115841], [17806194, 2042041, 89532, 452396196]], "boundary_width_pixels": 2, "mean_boundary_iou": 0.6009728436122632, "boundary_iou_by_class": {"Other": 0.6172579011606147, "Buildings": 0.6851712276227215, "Water": 0.6398987797172829, "Trees": 0.46156346594843367}}}
+Epoch 11/25 | scratch_course_segmentation | {'train': 24080, 'val': 6020}
+train 100/1505 batches | CE 0.12216 | 68.8s
+train 200/1505 batches | CE 0.12330 | 136.6s
+train 300/1505 batches | CE 0.12374 | 204.4s
+train 400/1505 batches | CE 0.12383 | 272.3s
+train 500/1505 batches | CE 0.12375 | 340.1s
+train 600/1505 batches | CE 0.12344 | 407.9s
+train 700/1505 batches | CE 0.12353 | 475.7s
+train 800/1505 batches | CE 0.12337 | 543.5s
+train 900/1505 batches | CE 0.12345 | 611.4s
+train 1000/1505 batches | CE 0.12331 | 679.2s
+train 1100/1505 batches | CE 0.12334 | 747.1s
+train 1200/1505 batches | CE 0.12332 | 814.9s
+train 1300/1505 batches | CE 0.12344 | 882.7s
+train 1400/1505 batches | CE 0.12355 | 950.6s
+train 1500/1505 batches | CE 0.12340 | 1018.4s
+val 100/377 batches | CE 0.11674 | 16.2s
+val 200/377 batches | CE 0.11895 | 31.9s
+val 300/377 batches | CE 0.11744 | 47.7s
+{"epoch": 11, "synthetic_train": {"pairs": 24080, "valid_pixels": 6311053016, "cross_entropy": 0.12340813157395761, "seconds": 1021.8423188929446, "soft_dice_loss": 0.05636053280697018, "objective": 0.13749826477570015, "last_learning_rate": 0.00018668994098926858, "mean_dice": 0.961654592831084, "pixel_accuracy": 0.9533791544368164, "dice_by_class": {"Other": 0.9466415312192821, "Buildings": 0.9754134288305217, "Water": 0.9836010500863126, "Trees": 0.9409623611882197}, "confusion_matrix": [[2424510627, 29445709, 1093523, 140667617], [35690340, 1691749115, 42024, 11253598], [1204409, 30805, 93797104, 410363], [65218704, 8823022, 346514, 1806769542]], "peak_allocated_gpu_mib": 26059.7}, "synthetic_validation": {"pairs": 6020, "valid_pixels": 1577774888, "cross_entropy": 0.11516283721822679, "seconds": 59.67463277000934, "objective": 0.11516283721822679, "mean_dice": 0.9632470821118189, "pixel_accuracy": 0.955305487153881, "dice_by_class": {"Other": 0.9488091255415709, "Buildings": 0.976289840171495, "Water": 0.984114969377505, "Trees": 0.9437743933567042}, "confusion_matrix": [[607346034, 6770563, 306291, 35100845], [8830277, 419747902, 12779, 2779559], [250715, 15862, 24173528, 106570], [14277303, 1978942, 88174, 455989544]], "boundary_width_pixels": 2, "mean_boundary_iou": 0.6124974667894129, "boundary_iou_by_class": {"Other": 0.6310244981084506, "Buildings": 0.6984283573333339, "Water": 0.6617955102656948, "Trees": 0.45874150145017223}}}
+Epoch 12/25 | scratch_course_segmentation | {'train': 24080, 'val': 6020}
+train 100/1505 batches | CE 0.11985 | 68.6s
+train 200/1505 batches | CE 0.12010 | 136.4s
+train 300/1505 batches | CE 0.12079 | 204.3s
+train 400/1505 batches | CE 0.12074 | 272.1s
+train 500/1505 batches | CE 0.12016 | 340.0s
+train 600/1505 batches | CE 0.12048 | 407.8s
+train 700/1505 batches | CE 0.12105 | 475.6s
+train 800/1505 batches | CE 0.12101 | 543.5s
+train 900/1505 batches | CE 0.12116 | 611.3s
+train 1000/1505 batches | CE 0.12106 | 679.2s
+train 1100/1505 batches | CE 0.12087 | 747.0s
+train 1200/1505 batches | CE 0.12088 | 814.8s
+train 1300/1505 batches | CE 0.12087 | 882.7s
+train 1400/1505 batches | CE 0.12080 | 950.5s
+train 1500/1505 batches | CE 0.12089 | 1018.4s
+val 100/377 batches | CE 0.11566 | 16.1s
+val 200/377 batches | CE 0.11752 | 31.8s
+val 300/377 batches | CE 0.11604 | 47.6s
+{"epoch": 12, "synthetic_train": {"pairs": 24080, "valid_pixels": 6311053016, "cross_entropy": 0.12090215061524845, "seconds": 1021.7770899469033, "soft_dice_loss": 0.055317124699690065, "objective": 0.13473143179017097, "last_learning_rate": 0.00016879783864030257, "mean_dice": 0.9625321833643512, "pixel_accuracy": 0.9543421528436737, "dice_by_class": {"Other": 0.9477441601645689, "Buildings": 0.9762375715184166, "Water": 0.9842727659347529, "Trees": 0.9418742358396665}, "confusion_matrix": [[2427677204, 28425298, 1037962, 138577012], [34319965, 1693370663, 40961, 11003488], [1145825, 26736, 93867383, 402737], [64203973, 8619632, 345505, 1807988672]], "peak_allocated_gpu_mib": 26059.7}, "synthetic_validation": {"pairs": 6020, "valid_pixels": 1577774888, "cross_entropy": 0.1138355935125566, "seconds": 59.54122401075438, "objective": 0.1138355935125566, "mean_dice": 0.9639637701163866, "pixel_accuracy": 0.9560756591278692, "dice_by_class": {"Other": 0.9498317837052593, "Buildings": 0.9768087029667502, "Water": 0.9846975018643191, "Trees": 0.9445170919292173}, "confusion_matrix": [[610261024, 5426596, 251083, 33585030], [9800254, 418564813, 12798, 2992652], [288134, 9361, 24142482, 106698], [15114438, 1633389, 82289, 455503847]], "boundary_width_pixels": 2, "mean_boundary_iou": 0.6173233032152406, "boundary_iou_by_class": {"Other": 0.6338995433214558, "Buildings": 0.7046981380052353, "Water": 0.6706493668635761, "Trees": 0.4600461646706954}}}
+Epoch 13/25 | scratch_course_segmentation | {'train': 24080, 'val': 6020}
+train 100/1505 batches | CE 0.11851 | 68.8s
+train 200/1505 batches | CE 0.11898 | 136.6s
+train 300/1505 batches | CE 0.11876 | 204.4s
+train 400/1505 batches | CE 0.11858 | 272.2s
+train 500/1505 batches | CE 0.11832 | 340.1s
+train 600/1505 batches | CE 0.11803 | 407.9s
+train 700/1505 batches | CE 0.11800 | 475.8s
+train 800/1505 batches | CE 0.11808 | 543.6s
+train 900/1505 batches | CE 0.11816 | 611.4s
+train 1000/1505 batches | CE 0.11802 | 679.2s
+train 1100/1505 batches | CE 0.11807 | 747.0s
+train 1200/1505 batches | CE 0.11800 | 814.9s
+train 1300/1505 batches | CE 0.11782 | 882.7s
+train 1400/1505 batches | CE 0.11779 | 950.5s
+train 1500/1505 batches | CE 0.11766 | 1018.3s
+val 100/377 batches | CE 0.11309 | 16.2s
+val 200/377 batches | CE 0.11503 | 31.9s
+val 300/377 batches | CE 0.11358 | 47.7s
+{"epoch": 13, "synthetic_train": {"pairs": 24080, "valid_pixels": 6311053016, "cross_entropy": 0.11764897711881303, "seconds": 1021.6939433491789, "soft_dice_loss": 0.05342814451702853, "objective": 0.13100601324807015, "last_learning_rate": 0.00015072394252750484, "mean_dice": 0.9637459035885015, "pixel_accuracy": 0.955578961024529, "dice_by_class": {"Other": 0.9491584690944324, "Buildings": 0.9772503836724892, "Water": 0.9855044225293441, "Trees": 0.9430703390577405}, "confusion_matrix": [[2431599114, 27207116, 943426, 135967820], [32604125, 1695429076, 34541, 10667335], [1040574, 24491, 93985468, 392148], [62733422, 8398889, 329645, 1809695826]], "peak_allocated_gpu_mib": 26059.7}, "synthetic_validation": {"pairs": 6020, "valid_pixels": 1577774888, "cross_entropy": 0.11140545508661626, "seconds": 59.673036373220384, "objective": 0.11140545508661626, "mean_dice": 0.9646916548614988, "pixel_accuracy": 0.956923874554657, "dice_by_class": {"Other": 0.9508772872753156, "Buildings": 0.9773255983835296, "Water": 0.9851527283443112, "Trees": 0.9454110054428388}, "confusion_matrix": [[612417644, 5200152, 197374, 31708563], [9717544, 418662638, 15270, 2975065], [326833, 7005, 24111847, 100990], [16125030, 1511294, 79309, 454618330]], "boundary_width_pixels": 2, "mean_boundary_iou": 0.6269824092840942, "boundary_iou_by_class": {"Other": 0.6425593664545919, "Buildings": 0.7115914932687621, "Water": 0.6760817814580762, "Trees": 0.47769699595494636}}}
+Epoch 14/25 | scratch_course_segmentation | {'train': 24080, 'val': 6020}
+train 100/1505 batches | CE 0.11567 | 68.8s
+train 200/1505 batches | CE 0.11766 | 136.6s
+train 300/1505 batches | CE 0.11785 | 204.4s
+train 400/1505 batches | CE 0.11755 | 272.2s
+train 500/1505 batches | CE 0.11694 | 340.0s
+train 600/1505 batches | CE 0.11656 | 407.8s
+train 700/1505 batches | CE 0.11637 | 475.6s
+train 800/1505 batches | CE 0.11616 | 543.5s
+train 900/1505 batches | CE 0.11635 | 611.3s
+train 1000/1505 batches | CE 0.11627 | 679.1s
+train 1100/1505 batches | CE 0.11605 | 746.9s
+train 1200/1505 batches | CE 0.11591 | 814.8s
+train 1300/1505 batches | CE 0.11586 | 882.7s
+train 1400/1505 batches | CE 0.11582 | 950.6s
+train 1500/1505 batches | CE 0.11580 | 1018.5s
+val 100/377 batches | CE 0.11187 | 17.5s
+val 200/377 batches | CE 0.11361 | 33.2s
+val 300/377 batches | CE 0.11214 | 48.9s
+{"epoch": 14, "synthetic_train": {"pairs": 24080, "valid_pixels": 6311053016, "cross_entropy": 0.11580955695262694, "seconds": 1021.8671689289622, "soft_dice_loss": 0.052660932214990915, "objective": 0.12897479000637468, "last_learning_rate": 0.00013275908010080265, "mean_dice": 0.9642174038466845, "pixel_accuracy": 0.9562492965437006, "dice_by_class": {"Other": 0.949921541927914, "Buildings": 0.9777996727485784, "Water": 0.9853870826226717, "Trees": 0.943761318087574}, "confusion_matrix": [[2433807888, 26555282, 957020, 134397286], [31691695, 1696566941, 36889, 10439552], [1060564, 25113, 93970639, 386365], [61951654, 8290442, 321147, 1810594539]], "peak_allocated_gpu_mib": 26059.7}, "synthetic_validation": {"pairs": 6020, "valid_pixels": 1577774888, "cross_entropy": 0.11004610762001175, "seconds": 60.900136383250356, "objective": 0.11004610762001175, "mean_dice": 0.9651055678574378, "pixel_accuracy": 0.9573418213764853, "dice_by_class": {"Other": 0.951228629044612, "Buildings": 0.9780237346362883, "Water": 0.9855917742675163, "Trees": 0.9455781334813347}, "confusion_matrix": [[609884078, 6572410, 205572, 32861673], [7748130, 420734869, 11750, 2875768], [303478, 7142, 24135778, 100277], [14848660, 1692687, 77456, 455715160]], "boundary_width_pixels": 2, "mean_boundary_iou": 0.6273850442891213, "boundary_iou_by_class": {"Other": 0.6447187291597785, "Buildings": 0.7154466762710269, "Water": 0.682136144417127, "Trees": 0.467238627308553}}}
+Epoch 15/25 | scratch_course_segmentation | {'train': 24080, 'val': 6020}
+train 100/1505 batches | CE 0.11432 | 69.6s
+train 200/1505 batches | CE 0.11412 | 137.6s
+train 300/1505 batches | CE 0.11385 | 205.6s
+train 400/1505 batches | CE 0.11369 | 273.6s
+train 500/1505 batches | CE 0.11381 | 341.5s
+train 600/1505 batches | CE 0.11357 | 409.5s
+train 700/1505 batches | CE 0.11348 | 477.5s
+train 800/1505 batches | CE 0.11357 | 545.5s
+train 900/1505 batches | CE 0.11352 | 613.5s
+train 1000/1505 batches | CE 0.11351 | 681.5s
+train 1100/1505 batches | CE 0.11344 | 749.5s
+train 1200/1505 batches | CE 0.11344 | 817.4s
+train 1300/1505 batches | CE 0.11341 | 885.4s
+train 1400/1505 batches | CE 0.11336 | 953.4s
+train 1500/1505 batches | CE 0.11329 | 1021.4s
+val 100/377 batches | CE 0.10877 | 16.4s
+val 200/377 batches | CE 0.11071 | 32.2s
+val 300/377 batches | CE 0.10941 | 47.9s
+{"epoch": 15, "synthetic_train": {"pairs": 24080, "valid_pixels": 6311053016, "cross_entropy": 0.11326494013760635, "seconds": 1024.8582924129441, "soft_dice_loss": 0.05128146638958655, "objective": 0.12608530673500298, "last_learning_rate": 0.00011519232434674212, "mean_dice": 0.9652302285899739, "pixel_accuracy": 0.9572405859504192, "dice_by_class": {"Other": 0.9510574945388918, "Buildings": 0.9786639034927863, "Water": 0.9865383176178099, "Trees": 0.9446611987104074}, "confusion_matrix": [[2437059845, 25450211, 860882, 132346538], [30261113, 1698285046, 30623, 10158295], [964719, 20314, 94081275, 376373], [60944306, 8128918, 314637, 1811769921]], "peak_allocated_gpu_mib": 26059.7}, "synthetic_validation": {"pairs": 6020, "valid_pixels": 1577774888, "cross_entropy": 0.10739929261378889, "seconds": 59.9131757998839, "objective": 0.10739929261378889, "mean_dice": 0.9660616399986374, "pixel_accuracy": 0.9585147592994268, "dice_by_class": {"Other": 0.9525713288647432, "Buildings": 0.9786936781236628, "Water": 0.9859349651313548, "Trees": 0.9470465878747887}, "confusion_matrix": [[611684758, 5494960, 286922, 32057093], [8441750, 420294606, 12374, 2621787], [204357, 8213, 24233962, 100143], [14426672, 1720681, 79419, 456107191]], "boundary_width_pixels": 2, "mean_boundary_iou": 0.6347089773982678, "boundary_iou_by_class": {"Other": 0.652370630778539, "Buildings": 0.7210474508645154, "Water": 0.6875994221508652, "Trees": 0.47781840579915164}}}
+Epoch 16/25 | scratch_course_segmentation | {'train': 24080, 'val': 6020}
+train 100/1505 batches | CE 0.11138 | 70.0s
+train 200/1505 batches | CE 0.11085 | 138.1s
+train 300/1505 batches | CE 0.11148 | 206.2s
+train 400/1505 batches | CE 0.11153 | 274.3s
+train 500/1505 batches | CE 0.11124 | 342.4s
+train 600/1505 batches | CE 0.11133 | 410.5s
+train 700/1505 batches | CE 0.11126 | 478.6s
+train 800/1505 batches | CE 0.11133 | 546.7s
+train 900/1505 batches | CE 0.11155 | 614.8s
+train 1000/1505 batches | CE 0.11146 | 682.9s
+train 1100/1505 batches | CE 0.11146 | 750.9s
+train 1200/1505 batches | CE 0.11156 | 819.0s
+train 1300/1505 batches | CE 0.11166 | 887.1s
+train 1400/1505 batches | CE 0.11158 | 955.2s
+train 1500/1505 batches | CE 0.11152 | 1023.3s
+val 100/377 batches | CE 0.10730 | 16.7s
+val 200/377 batches | CE 0.10903 | 32.5s
+val 300/377 batches | CE 0.10779 | 48.3s
+{"epoch": 16, "synthetic_train": {"pairs": 24080, "valid_pixels": 6311053016, "cross_entropy": 0.11150905759559539, "seconds": 1026.6845869938843, "soft_dice_loss": 0.0505002367747329, "objective": 0.12413411678927862, "last_learning_rate": 9.830634230886302e-05, "mean_dice": 0.9657525815282882, "pixel_accuracy": 0.9578930773792758, "dice_by_class": {"Other": 0.9517952140130701, "Buildings": 0.9791993009769112, "Water": 0.9866879075373086, "Trees": 0.9453279035858627}, "confusion_matrix": [[2439166986, 24790980, 859274, 130900236], [29416172, 1699322823, 29044, 9967038], [949691, 19888, 94101889, 371213], [60152598, 7972809, 310078, 1812722297]], "peak_allocated_gpu_mib": 26059.7}, "synthetic_validation": {"pairs": 6020, "valid_pixels": 1577774888, "cross_entropy": 0.10584167720537171, "seconds": 60.408622031100094, "objective": 0.10584167720537171, "mean_dice": 0.9664593822643789, "pixel_accuracy": 0.9590459358356831, "dice_by_class": {"Other": 0.9532138755195587, "Buildings": 0.979228751631806, "Water": 0.986029788441987, "Trees": 0.9473651134641639}, "confusion_matrix": [[612227192, 6293289, 236646, 30766606], [7258992, 421781512, 10522, 2319491], [254370, 8204, 24191631, 92470], [15289385, 2003030, 83289, 454958259]], "boundary_width_pixels": 2, "mean_boundary_iou": 0.6408022649559193, "boundary_iou_by_class": {"Other": 0.6564671397939283, "Buildings": 0.7252278540493845, "Water": 0.6931151965938124, "Trees": 0.4883988693865518}}}
+Epoch 17/25 | scratch_course_segmentation | {'train': 24080, 'val': 6020}
+train 100/1505 batches | CE 0.10854 | 70.0s
+train 200/1505 batches | CE 0.10868 | 138.1s
+train 300/1505 batches | CE 0.10912 | 206.0s
+train 400/1505 batches | CE 0.10959 | 274.0s
+train 500/1505 batches | CE 0.10943 | 342.0s
+train 600/1505 batches | CE 0.10966 | 410.1s
+train 700/1505 batches | CE 0.10974 | 478.1s
+train 800/1505 batches | CE 0.10999 | 546.1s
+train 900/1505 batches | CE 0.11008 | 614.1s
+train 1000/1505 batches | CE 0.10988 | 682.1s
+train 1100/1505 batches | CE 0.10992 | 750.1s
+train 1200/1505 batches | CE 0.10998 | 818.1s
+train 1300/1505 batches | CE 0.10992 | 886.1s
+train 1400/1505 batches | CE 0.10985 | 954.1s
+train 1500/1505 batches | CE 0.10989 | 1022.1s
+val 100/377 batches | CE 0.10735 | 16.5s
+val 200/377 batches | CE 0.10894 | 32.3s
+val 300/377 batches | CE 0.10760 | 48.1s
+{"epoch": 17, "synthetic_train": {"pairs": 24080, "valid_pixels": 6311053016, "cross_entropy": 0.1098668618758439, "seconds": 1025.4971384857781, "soft_dice_loss": 0.04963611265373756, "objective": 0.12227589003927829, "last_learning_rate": 8.237284668623937e-05, "mean_dice": 0.9663563905928929, "pixel_accuracy": 0.9585080806109331, "dice_by_class": {"Other": 0.952497322344943, "Buildings": 0.9797348963193647, "Water": 0.9872990850198092, "Trees": 0.9458942586874544}, "confusion_matrix": [[2441112827, 24177145, 807567, 129619937], [28466581, 1700462891, 28136, 9777469], [897065, 19034, 94158810, 367772], [59516685, 7877311, 303001, 1813460785]], "peak_allocated_gpu_mib": 26059.7}, "synthetic_validation": {"pairs": 6020, "valid_pixels": 1577774888, "cross_entropy": 0.10565291072297286, "seconds": 60.163800224196166, "objective": 0.10565291072297286, "mean_dice": 0.9665755828640161, "pixel_accuracy": 0.9591522761008731, "dice_by_class": {"Other": 0.9534214041728194, "Buildings": 0.9794506557079622, "Water": 0.986161953075465, "Trees": 0.9472683184998181}, "confusion_matrix": [[615210831, 5369430, 177072, 28766400], [8122706, 420839383, 10133, 2398295], [307956, 11711, 24140433, 86575], [17367645, 1746549, 84041, 453135728]], "boundary_width_pixels": 2, "mean_boundary_iou": 0.6440162120945021, "boundary_iou_by_class": {"Other": 0.6573959521524199, "Buildings": 0.7292344350474935, "Water": 0.6938128092665242, "Trees": 0.4956216519115708}}}
+Epoch 18/25 | scratch_course_segmentation | {'train': 24080, 'val': 6020}
+train 100/1505 batches | CE 0.10905 | 69.5s
+train 200/1505 batches | CE 0.10944 | 137.5s
+train 300/1505 batches | CE 0.10960 | 205.4s
+train 400/1505 batches | CE 0.10920 | 273.4s
+train 500/1505 batches | CE 0.10901 | 341.3s
+train 600/1505 batches | CE 0.10900 | 409.2s
+train 700/1505 batches | CE 0.10918 | 477.1s
+train 800/1505 batches | CE 0.10908 | 545.0s
+train 900/1505 batches | CE 0.10897 | 613.0s
+train 1000/1505 batches | CE 0.10883 | 680.9s
+train 1100/1505 batches | CE 0.10872 | 748.8s
+train 1200/1505 batches | CE 0.10865 | 816.8s
+train 1300/1505 batches | CE 0.10866 | 884.8s
+train 1400/1505 batches | CE 0.10865 | 952.7s
+train 1500/1505 batches | CE 0.10864 | 1020.7s
+val 100/377 batches | CE 0.10538 | 16.4s
+val 200/377 batches | CE 0.10712 | 32.2s
+val 300/377 batches | CE 0.10589 | 47.9s
+{"epoch": 18, "synthetic_train": {"pairs": 24080, "valid_pixels": 6311053016, "cross_entropy": 0.10861997590965888, "seconds": 1024.1178106209263, "soft_dice_loss": 0.04916232739302608, "objective": 0.1209105577579154, "last_learning_rate": 6.764822369861233e-05, "mean_dice": 0.9666534781849181, "pixel_accuracy": 0.9589546190876113, "dice_by_class": {"Other": 0.953007900989059, "Buildings": 0.9800969709272596, "Water": 0.9871490157770487, "Trees": 0.9463600250463052}, "confusion_matrix": [[2442627224, 23696222, 817791, 128576239], [27907251, 1701128555, 27518, 9671753], [921563, 19679, 94139419, 362020], [58969137, 7767906, 302496, 1814118243]], "peak_allocated_gpu_mib": 26059.7}, "synthetic_validation": {"pairs": 6020, "valid_pixels": 1577774888, "cross_entropy": 0.10402026876373856, "seconds": 59.92938617197797, "objective": 0.10402026876373856, "mean_dice": 0.9671373548395429, "pixel_accuracy": 0.9597652329981817, "dice_by_class": {"Other": 0.954062076005813, "Buildings": 0.979828983871521, "Water": 0.9866177874815286, "Trees": 0.948040571999309}, "confusion_matrix": [[613710532, 5628992, 236908, 29947301], [7521142, 421614911, 8792, 2225672], [228203, 10710, 24222328, 85434], [15537566, 1963642, 87043, 454745712]], "boundary_width_pixels": 2, "mean_boundary_iou": 0.6466831367537849, "boundary_iou_by_class": {"Other": 0.6617014903374809, "Buildings": 0.7315607600429114, "Water": 0.6985360225654719, "Trees": 0.4949342740692749}}}
+Epoch 19/25 | scratch_course_segmentation | {'train': 24080, 'val': 6020}
+train 100/1505 batches | CE 0.10836 | 69.4s
+train 200/1505 batches | CE 0.10796 | 137.3s
+train 300/1505 batches | CE 0.10800 | 205.2s
+train 400/1505 batches | CE 0.10753 | 273.1s
+train 500/1505 batches | CE 0.10759 | 340.9s
+train 600/1505 batches | CE 0.10759 | 408.8s
+train 700/1505 batches | CE 0.10764 | 476.7s
+train 800/1505 batches | CE 0.10781 | 544.6s
+train 900/1505 batches | CE 0.10780 | 612.5s
+train 1000/1505 batches | CE 0.10762 | 680.3s
+train 1100/1505 batches | CE 0.10752 | 748.2s
+train 1200/1505 batches | CE 0.10742 | 816.1s
+train 1300/1505 batches | CE 0.10744 | 883.9s
+train 1400/1505 batches | CE 0.10744 | 951.8s
+train 1500/1505 batches | CE 0.10736 | 1019.6s
+val 100/377 batches | CE 0.10398 | 16.1s
+val 200/377 batches | CE 0.10574 | 31.8s
+val 300/377 batches | CE 0.10456 | 47.6s
+{"epoch": 19, "synthetic_train": {"pairs": 24080, "valid_pixels": 6311053016, "cross_entropy": 0.1073558878171449, "seconds": 1022.9678605576046, "soft_dice_loss": 0.048428562466880716, "objective": 0.11946302843386508, "last_learning_rate": 5.436940757023026e-05, "mean_dice": 0.9671861650913615, "pixel_accuracy": 0.9594386820470342, "dice_by_class": {"Other": 0.9535601801095854, "Buildings": 0.9805104099730926, "Water": 0.9878721151147394, "Trees": 0.9468019551680283}, "confusion_matrix": [[2444168157, 23198892, 762003, 127588424], [27207783, 1701976441, 25020, 9525833], [847802, 16897, 94216550, 361432], [58464452, 7685893, 300197, 1814707240]], "peak_allocated_gpu_mib": 26059.7}, "synthetic_validation": {"pairs": 6020, "valid_pixels": 1577774888, "cross_entropy": 0.10271212158677259, "seconds": 59.57694231765345, "objective": 0.10271212158677259, "mean_dice": 0.9675245174964784, "pixel_accuracy": 0.9602396270360718, "dice_by_class": {"Other": 0.9545535287473462, "Buildings": 0.9801974361314513, "Water": 0.9867678232334474, "Trees": 0.9485792818736691}, "confusion_matrix": [[612858147, 6086260, 230017, 30349309], [6775468, 422377605, 9409, 2208035], [227910, 10286, 24214416, 94063], [14687617, 1976817, 77727, 455591802]], "boundary_width_pixels": 2, "mean_boundary_iou": 0.6496272139095915, "boundary_iou_by_class": {"Other": 0.6653445689993961, "Buildings": 0.7342629675925386, "Water": 0.7045517236799913, "Trees": 0.4943495953664401}}}
+Epoch 20/25 | scratch_course_segmentation | {'train': 24080, 'val': 6020}
+train 100/1505 batches | CE 0.10575 | 68.8s
+train 200/1505 batches | CE 0.10606 | 136.7s
+train 300/1505 batches | CE 0.10641 | 204.6s
+train 400/1505 batches | CE 0.10657 | 272.5s
+train 500/1505 batches | CE 0.10644 | 340.4s
+train 600/1505 batches | CE 0.10650 | 408.4s
+train 700/1505 batches | CE 0.10656 | 476.3s
+train 800/1505 batches | CE 0.10655 | 544.2s
+train 900/1505 batches | CE 0.10649 | 612.1s
+train 1000/1505 batches | CE 0.10652 | 680.1s
+train 1100/1505 batches | CE 0.10645 | 748.0s
+train 1200/1505 batches | CE 0.10647 | 815.9s
+train 1300/1505 batches | CE 0.10645 | 883.9s
+train 1400/1505 batches | CE 0.10640 | 951.8s
+train 1500/1505 batches | CE 0.10639 | 1019.7s
+val 100/377 batches | CE 0.10368 | 16.3s
+val 200/377 batches | CE 0.10533 | 32.1s
+val 300/377 batches | CE 0.10417 | 47.9s
+{"epoch": 20, "synthetic_train": {"pairs": 24080, "valid_pixels": 6311053016, "cross_entropy": 0.10639633993885943, "seconds": 1023.15166352503, "soft_dice_loss": 0.04794394997240423, "objective": 0.11838232743196049, "last_learning_rate": 4.27500680161656e-05, "mean_dice": 0.9675399750867657, "pixel_accuracy": 0.9598338059659235, "dice_by_class": {"Other": 0.95401052678459, "Buildings": 0.9808195498595238, "Water": 0.9881237622917023, "Trees": 0.9472060614112465}, "confusion_matrix": [[2445505997, 22835978, 737648, 126637853], [26696357, 1702603997, 23958, 9410765], [833198, 16134, 94234427, 358922], [58037355, 7607469, 295343, 1815217615]], "peak_allocated_gpu_mib": 26059.7}, "synthetic_validation": {"pairs": 6020, "valid_pixels": 1577774888, "cross_entropy": 0.10233774401507809, "seconds": 59.904066337738186, "objective": 0.10233774401507809, "mean_dice": 0.9677444290407632, "pixel_accuracy": 0.9604516065792524, "dice_by_class": {"Other": 0.9548007454096518, "Buildings": 0.980437789968736, "Water": 0.9869804186838131, "Trees": 0.9487587621008519}, "confusion_matrix": [[613547988, 5499329, 204666, 30271750], [7194214, 421807730, 8985, 2359588], [245192, 9227, 24197490, 94766], [14674271, 1760916, 75558, 455823218]], "boundary_width_pixels": 2, "mean_boundary_iou": 0.6509556705726363, "boundary_iou_by_class": {"Other": 0.6661364746519035, "Buildings": 0.7379214795807286, "Water": 0.7077691117508865, "Trees": 0.49199561630702626}}}
+Epoch 21/25 | scratch_course_segmentation | {'train': 24080, 'val': 6020}
+train 100/1505 batches | CE 0.10611 | 69.7s
+train 200/1505 batches | CE 0.10557 | 137.7s
+train 300/1505 batches | CE 0.10562 | 205.7s
+train 400/1505 batches | CE 0.10545 | 273.7s
+train 500/1505 batches | CE 0.10551 | 341.6s
+train 600/1505 batches | CE 0.10534 | 409.6s
+train 700/1505 batches | CE 0.10539 | 477.6s
+train 800/1505 batches | CE 0.10549 | 545.5s
+train 900/1505 batches | CE 0.10560 | 613.5s
+train 1000/1505 batches | CE 0.10557 | 681.4s
+train 1100/1505 batches | CE 0.10561 | 749.3s
+train 1200/1505 batches | CE 0.10548 | 817.2s
+train 1300/1505 batches | CE 0.10548 | 885.1s
+train 1400/1505 batches | CE 0.10554 | 952.9s
+train 1500/1505 batches | CE 0.10552 | 1020.8s
+val 100/377 batches | CE 0.10315 | 16.2s
+val 200/377 batches | CE 0.10486 | 31.9s
+val 300/377 batches | CE 0.10373 | 47.7s
+{"epoch": 21, "synthetic_train": {"pairs": 24080, "valid_pixels": 6311053016, "cross_entropy": 0.10552504421593342, "seconds": 1024.176354196854, "soft_dice_loss": 0.04750970234164187, "objective": 0.11740246980134389, "last_learning_rate": 3.297717207834764e-05, "mean_dice": 0.9678257712290078, "pixel_accuracy": 0.9601548208575531, "dice_by_class": {"Other": 0.95437768888641, "Buildings": 0.9810716112437097, "Water": 0.9883213198468138, "Trees": 0.9475324649390976}, "confusion_matrix": [[2446605548, 22509386, 724982, 125877560], [26304660, 1703088674, 23365, 9318378], [813597, 15093, 94255762, 358229], [57680982, 7546491, 292315, 1815637994]], "peak_allocated_gpu_mib": 26059.7}, "synthetic_validation": {"pairs": 6020, "valid_pixels": 1577774888, "cross_entropy": 0.10191947022467124, "seconds": 59.67134819785133, "objective": 0.10191947022467124, "mean_dice": 0.9678701298181346, "pixel_accuracy": 0.9606183293494021, "dice_by_class": {"Other": 0.9550341481170566, "Buildings": 0.9805156111272122, "Water": 0.9870392775466029, "Trees": 0.9488914824816667}, "confusion_matrix": [[613825063, 5701099, 197967, 29799604], [6916917, 422259900, 10064, 2183636], [249482, 7970, 24200458, 88765], [14936355, 1962252, 81300, 455354056]], "boundary_width_pixels": 2, "mean_boundary_iou": 0.6523502544185339, "boundary_iou_by_class": {"Other": 0.668025285922489, "Buildings": 0.7380965595181891, "Water": 0.7069058398857395, "Trees": 0.49637333234771785}}}
+Epoch 22/25 | scratch_course_segmentation | {'train': 24080, 'val': 6020}
+train 100/1505 batches | CE 0.10525 | 69.1s
+train 200/1505 batches | CE 0.10462 | 136.9s
+train 300/1505 batches | CE 0.10478 | 204.8s
+train 400/1505 batches | CE 0.10513 | 272.7s
+train 500/1505 batches | CE 0.10489 | 340.5s
+train 600/1505 batches | CE 0.10495 | 408.4s
+train 700/1505 batches | CE 0.10487 | 476.3s
+train 800/1505 batches | CE 0.10490 | 544.2s
+train 900/1505 batches | CE 0.10481 | 612.1s
+train 1000/1505 batches | CE 0.10485 | 680.1s
+train 1100/1505 batches | CE 0.10482 | 748.0s
+train 1200/1505 batches | CE 0.10479 | 815.9s
+train 1300/1505 batches | CE 0.10481 | 883.8s
+train 1400/1505 batches | CE 0.10487 | 951.7s
+train 1500/1505 batches | CE 0.10495 | 1019.6s
+val 100/377 batches | CE 0.10280 | 16.1s
+val 200/377 batches | CE 0.10452 | 31.8s
+val 300/377 batches | CE 0.10339 | 47.5s
+{"epoch": 22, "synthetic_train": {"pairs": 24080, "valid_pixels": 6311053016, "cross_entropy": 0.10494925837488005, "seconds": 1022.9868448795751, "soft_dice_loss": 0.04723790467846989, "objective": 0.11675873454449752, "last_learning_rate": 2.5207975634881546e-05, "mean_dice": 0.9679940003518444, "pixel_accuracy": 0.9603343525453915, "dice_by_class": {"Other": 0.9545807518659856, "Buildings": 0.9812564445194486, "Water": 0.9884618435922581, "Trees": 0.9476769614296852}, "confusion_matrix": [[2447114487, 22267250, 712097, 125623642], [25994820, 1703451460, 22836, 9265961], [802734, 15208, 94268580, 356159], [57468389, 7511178, 291730, 1815886485]], "peak_allocated_gpu_mib": 26059.7}, "synthetic_validation": {"pairs": 6020, "valid_pixels": 1577774888, "cross_entropy": 0.10157385728202502, "seconds": 59.49056458706036, "objective": 0.10157385728202502, "mean_dice": 0.9680089366829827, "pixel_accuracy": 0.9607745208326576, "dice_by_class": {"Other": 0.9551875789031362, "Buildings": 0.9806347299932079, "Water": 0.9871262914556139, "Trees": 0.9490871463799729}, "confusion_matrix": [[613663576, 5786789, 183062, 29890306], [6753910, 422407445, 7657, 2201505], [262801, 10382, 24178164, 95328], [14702923, 1922899, 71414, 455636727]], "boundary_width_pixels": 2, "mean_boundary_iou": 0.653384509096972, "boundary_iou_by_class": {"Other": 0.6690714875018045, "Buildings": 0.7391027242902284, "Water": 0.7096160601923701, "Trees": 0.4957477644034852}}}
+Epoch 23/25 | scratch_course_segmentation | {'train': 24080, 'val': 6020}
+train 100/1505 batches | CE 0.10463 | 68.9s
+train 200/1505 batches | CE 0.10411 | 136.8s
+train 300/1505 batches | CE 0.10392 | 204.7s
+train 400/1505 batches | CE 0.10405 | 272.7s
+train 500/1505 batches | CE 0.10404 | 340.6s
+train 600/1505 batches | CE 0.10434 | 408.5s
+train 700/1505 batches | CE 0.10427 | 476.4s
+train 800/1505 batches | CE 0.10437 | 544.3s
+train 900/1505 batches | CE 0.10448 | 612.3s
+train 1000/1505 batches | CE 0.10447 | 680.2s
+train 1100/1505 batches | CE 0.10447 | 748.1s
+train 1200/1505 batches | CE 0.10461 | 816.0s
+train 1300/1505 batches | CE 0.10457 | 883.9s
+train 1400/1505 batches | CE 0.10449 | 951.8s
+train 1500/1505 batches | CE 0.10443 | 1019.7s
+val 100/377 batches | CE 0.10240 | 16.2s
+val 200/377 batches | CE 0.10411 | 31.9s
+val 300/377 batches | CE 0.10300 | 47.6s
+{"epoch": 23, "synthetic_train": {"pairs": 24080, "valid_pixels": 6311053016, "cross_entropy": 0.10444167848518039, "seconds": 1023.1098325522617, "soft_dice_loss": 0.04713728330498162, "objective": 0.1162259993114258, "last_learning_rate": 1.9567492992341612e-05, "mean_dice": 0.9681917207026499, "pixel_accuracy": 0.9605510867411797, "dice_by_class": {"Other": 0.9548279291621719, "Buildings": 0.9814400047646946, "Water": 0.9886143658468095, "Trees": 0.9478845830369237}, "confusion_matrix": [[2447824320, 22065282, 698017, 125129857], [25666987, 1703847839, 22310, 9197941], [791498, 15064, 94281206, 354913], [57257197, 7475291, 289826, 1816135468]], "peak_allocated_gpu_mib": 26059.7}, "synthetic_validation": {"pairs": 6020, "valid_pixels": 1577774888, "cross_entropy": 0.10120584274575234, "seconds": 59.54621658939868, "objective": 0.10120584274575234, "mean_dice": 0.9681062014309786, "pixel_accuracy": 0.9608995456391115, "dice_by_class": {"Other": 0.9553374561765988, "Buildings": 0.9807779761953788, "Water": 0.9871452203656564, "Trees": 0.9491641529862801}, "confusion_matrix": [[613994294, 5709800, 215448, 29604191], [6734144, 422432802, 9140, 2194431], [229335, 8588, 24217418, 91334], [14916214, 1902208, 76882, 455438659]], "boundary_width_pixels": 2, "mean_boundary_iou": 0.6552149652316159, "boundary_iou_by_class": {"Other": 0.6699588989723748, "Buildings": 0.7404439295479655, "Water": 0.7108460520687993, "Trees": 0.4996109803373242}}}
+Epoch 24/25 | scratch_course_segmentation | {'train': 24080, 'val': 6020}
+train 100/1505 batches | CE 0.10219 | 69.0s
+train 200/1505 batches | CE 0.10286 | 136.9s
+train 300/1505 batches | CE 0.10288 | 204.8s
+train 400/1505 batches | CE 0.10342 | 272.7s
+train 500/1505 batches | CE 0.10359 | 340.6s
+train 600/1505 batches | CE 0.10380 | 408.5s
+train 700/1505 batches | CE 0.10401 | 476.4s
+train 800/1505 batches | CE 0.10411 | 544.3s
+train 900/1505 batches | CE 0.10427 | 612.2s
+train 1000/1505 batches | CE 0.10418 | 680.1s
+train 1100/1505 batches | CE 0.10427 | 748.1s
+train 1200/1505 batches | CE 0.10420 | 816.0s
+train 1300/1505 batches | CE 0.10424 | 883.9s
+train 1400/1505 batches | CE 0.10414 | 951.9s
+train 1500/1505 batches | CE 0.10413 | 1019.8s
+val 100/377 batches | CE 0.10216 | 16.2s
+val 200/377 batches | CE 0.10387 | 31.9s
+val 300/377 batches | CE 0.10276 | 47.7s
+{"epoch": 24, "synthetic_train": {"pairs": 24080, "valid_pixels": 6311053016, "cross_entropy": 0.10412429796129287, "seconds": 1023.2080992301926, "soft_dice_loss": 0.04681555753039675, "objective": 0.11582818734389205, "last_learning_rate": 1.6146485277883305e-05, "mean_dice": 0.9683140395835705, "pixel_accuracy": 0.9606875756912513, "dice_by_class": {"Other": 0.9549884652722085, "Buildings": 0.981534397210402, "Water": 0.9887037528030646, "Trees": 0.948029543048607}, "confusion_matrix": [[2448333598, 21906586, 693173, 124784119], [25542240, 1703978719, 21959, 9192159], [781957, 14761, 94292406, 353557], [57086865, 7436185, 289233, 1816345499]], "peak_allocated_gpu_mib": 26059.7}, "synthetic_validation": {"pairs": 6020, "valid_pixels": 1577774888, "cross_entropy": 0.10098471137518035, "seconds": 59.728200851008296, "objective": 0.10098471137518035, "mean_dice": 0.9681774041447606, "pixel_accuracy": 0.9609856073460336, "dice_by_class": {"Other": 0.9553786353446226, "Buildings": 0.9808249932789748, "Water": 0.9871638783723954, "Trees": 0.9493421095830495}, "confusion_matrix": [[612585569, 6061596, 228676, 30647892], [6306501, 422823225, 9542, 2231249], [213383, 8883, 24228545, 95864], [13764090, 1914512, 73741, 456581620]], "boundary_width_pixels": 2, "mean_boundary_iou": 0.6545924916056879, "boundary_iou_by_class": {"Other": 0.6707541870841855, "Buildings": 0.740592714885014, "Water": 0.7116245434490082, "Trees": 0.4953985210045438}}}
+Epoch 25/25 | scratch_course_segmentation | {'train': 24080, 'val': 6020}
+train 100/1505 batches | CE 0.10313 | 69.0s
+train 200/1505 batches | CE 0.10351 | 136.9s
+train 300/1505 batches | CE 0.10327 | 204.9s
+train 400/1505 batches | CE 0.10345 | 272.8s
+train 500/1505 batches | CE 0.10353 | 340.7s
+train 600/1505 batches | CE 0.10349 | 408.6s
+train 700/1505 batches | CE 0.10359 | 476.5s
+train 800/1505 batches | CE 0.10368 | 544.4s
+train 900/1505 batches | CE 0.10361 | 612.4s
+train 1000/1505 batches | CE 0.10373 | 680.3s
+train 1100/1505 batches | CE 0.10376 | 748.2s
+train 1200/1505 batches | CE 0.10372 | 816.2s
+train 1300/1505 batches | CE 0.10378 | 884.1s
+train 1400/1505 batches | CE 0.10380 | 952.0s
+train 1500/1505 batches | CE 0.10379 | 1019.9s
+val 100/377 batches | CE 0.10223 | 16.2s
+val 200/377 batches | CE 0.10388 | 31.9s
+val 300/377 batches | CE 0.10273 | 47.7s
+{"epoch": 25, "synthetic_train": {"pairs": 24080, "valid_pixels": 6311053016, "cross_entropy": 0.10378768191427755, "seconds": 1023.3340686210431, "soft_dice_loss": 0.046659488763843945, "objective": 0.11545255410523854, "last_learning_rate": 1.4999999999999999e-05, "mean_dice": 0.9684017249434339, "pixel_accuracy": 0.9607843799802426, "dice_by_class": {"Other": 0.9550962416711795, "Buildings": 0.9816115281313958, "Water": 0.9887691135957538, "Trees": 0.9481300163754068}, "confusion_matrix": [[2448626779, 21836988, 689445, 124564264], [25405319, 1704165444, 21765, 9142549], [773800, 15009, 94300307, 353565], [56974091, 7426435, 288627, 1816468629]], "peak_allocated_gpu_mib": 26059.7}, "synthetic_validation": {"pairs": 6020, "valid_pixels": 1577774888, "cross_entropy": 0.10094557503424405, "seconds": 59.67295645503327, "objective": 0.10094557503424405, "mean_dice": 0.9681584966601289, "pixel_accuracy": 0.9609954376457284, "dice_by_class": {"Other": 0.9554747824885834, "Buildings": 0.9808563083416174, "Water": 0.9870475804284896, "Trees": 0.9492553153818251}, "confusion_matrix": [[614750738, 5305269, 168744, 29298982], [7088833, 422015587, 9886, 2256211], [279921, 9283, 24166184, 91287], [15153139, 1803749, 75115, 455301960]], "boundary_width_pixels": 2, "mean_boundary_iou": 0.656195786012705, "boundary_iou_by_class": {"Other": 0.6706947269426835, "Buildings": 0.7424917798676518, "Water": 0.7100371871158757, "Trees": 0.501559450124609}}}

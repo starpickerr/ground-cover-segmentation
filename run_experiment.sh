@@ -8,16 +8,22 @@ Usage: sh run_experiment.sh train <preset> [run-directory]
        sh run_experiment.sh infer-val|infer-test <preset> [run-directory] [checkpoint-name]
 
 Presets:
-  sat493m-multilayer-1ep  Course main experiment
-  baseline               SAT last layer, 1 epoch
-  linear-1ep-color       SAT last layer, 1 epoch with color augmentation
-  linear-5ep             SAT last layer, 5 epochs
-  linear-5ep-color       SAT last layer, 5 epochs with color augmentation
-  linear-cosine-dice-10ep SAT last layer, 10-epoch optimization comparison
-  sat493m-multilayer-conv-1ep SAT four-layer features with a 3x3 head
-  sat493m-multilayer-gated-1ep SAT four-layer features with patch-wise gates
-  sat493m-multilayer-additive-1ep Equal-parameter additive control for the gates
-  lvd1689m-multilayer-1ep Optional pretrained-backbone comparison
+  unet-baseline         A: weak and strong views, supervised only
+  unet-pixel            B: agreement over all valid pixels
+  unet-boundary-pixel   C: agreement at the two endpoints of each valid boundary pair
+  unet-boundary-margin  D: relative class-margin agreement on the same boundary pairs
+
+  unet-style            A + S: train-only shallow feature style mixing
+  unet-geometry         A + G: baseline head with a distance auxiliary task
+  unet-multiscale       A + M: two-scale logits
+  unet-multiscale-geometry A + M + G: two-scale logits with a distance auxiliary task
+
+  smg-full              S + M + G
+  smg-no-style          M + G
+  smg-no-multiscale     S + G
+  smg-no-geometry       S + M
+
+Set CUDA_VISIBLE_DEVICES to exactly one GPU before starting.
 USAGE
 }
 
@@ -38,7 +44,8 @@ case "$project" in
     /*) ;;
     *) project="$PWD/$project" ;;
 esac
-run=${3:-$project/runs/$preset}
+case "$preset" in unet-style) series=style-study-v1 ;; unet-multiscale*|unet-geometry) series=main-ablation-v1 ;; smg-*) series=smg-v1 ;; *) series=boundary-study-v1 ;; esac
+run=${3:-$project/runs/scratch/$series/$preset}
 checkpoint=${4:-best.pt}
 case "$run" in
     /*) ;;
@@ -51,24 +58,12 @@ export OMP_NUM_THREADS=${OMP_NUM_THREADS:-2} OPENBLAS_NUM_THREADS=${OPENBLAS_NUM
 case "$preset" in
     ''|*[!a-z0-9-]*) printf 'Invalid preset name: %s\n' "$preset" >&2; exit 2 ;;
 esac
-preset_file=
-for config in experiments/*/"$preset"/preset.sh; do
-    if [ ! -f "$config" ]; then
-        printf 'Unknown preset: %s\n' "$preset" >&2
-        exit 2
-    fi
-    if [ "$preset_file" ]; then
-        printf 'More than one preset named %s\n' "$preset" >&2
-        exit 2
-    fi
-    preset_file=$config
-done
-
-lr=0.001
-lr_schedule=constant
-weight_decay=0
-dice_weight=0
-snapshot_epochs=
+preset_file=experiments/scratch/"$preset"/preset.sh
+if [ ! -f "$preset_file" ]; then
+    printf 'Unknown scratch preset: %s\n' "$preset" >&2
+    exit 2
+fi
+components=
 . "$preset_file"
 
 case "$action" in
@@ -77,12 +72,12 @@ case "$action" in
             usage >&2
             exit 2
         fi
-        set -- train --backbone "$backbone" --head "$head" --run "$run" --epochs "$epochs" \
-            --color-jitter "$color" --lr "$lr" --lr-schedule "$lr_schedule" \
-            --weight-decay "$weight_decay" --dice-weight "$dice_weight"
-        for epoch in $snapshot_epochs; do
-            set -- "$@" --save-epoch "$epoch"
-        done
+        set -- train --seed 42 --run "$run" --epochs 25 --batch-size 16 --workers 6 \
+            --color-jitter 0.15 --lr 0.0003 --lr-schedule cosine \
+            --weight-decay 0.0001 --dice-weight 0.25 \
+            --save-epoch 5 --save-epoch 15 --save-epoch 25 --dual-views \
+            --consistency-mode "$consistency_mode" --consistency-weight "$consistency_weight"
+        if [ -n "$components" ]; then set -- "$@" --components "$components"; fi
         if [ -f "$run/last.pt" ]; then
             set -- "$@" --resume
         fi
@@ -99,7 +94,7 @@ case "$action" in
             *) printf 'Expected best.pt or an epoch checkpoint name.\n' >&2; exit 2 ;;
         esac
         official="$project/data/kaggle/official"
-        set -- infer --backbone "$backbone" --head "$head" --split "$split" \
+        set -- infer --split "$split" \
             --images "$official/$split" --checkpoint "$run/$checkpoint" --output "$output"
         if [ "$split" = real_test ]; then
             set -- "$@" --rle-order C --sample-submission "$official/submission_template.csv"

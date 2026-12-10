@@ -1,0 +1,4 @@
+# The published SHA-256 manifest covers the original bytes, including CSV line endings.
+/release-data/** -text
+/release-data/*.csv whitespace=trailing-space,space-before-tab,cr-at-eol
+*.pt binary

@@ -1,9 +1,0 @@
-backbone=sat493m
-head=last
-epochs=10
-color=0.15
-lr=0.0003
-lr_schedule=cosine
-weight_decay=0.01
-dice_weight=0.25
-snapshot_epochs="1 10"

@@ -1,0 +1,102 @@
+{
+  "run_id": "unet-baseline",
+  "experiment": "scratch_course_segmentation",
+  "config_path": "../scratch/boundary-study-v1/unet-baseline/config.json",
+  "model_config": {
+    "experiment": "scratch_course_segmentation",
+    "model": "scratch-unet-v1",
+    "initialization": "random",
+    "data_revision": "809a459b5cdff5b73586d15b93bd26682a7d71eb",
+    "seed": 42,
+    "trainable_parameters": 5880036,
+    "audit_sha256": "11f387df3e73a89e0c2e684921894ff001c2d6978742da595ca18a7b3bcf4934",
+    "batch_size": 16,
+    "precision": "bf16",
+    "learning_rate": 0.0003,
+    "epochs": 25,
+    "views_per_image": 2,
+    "consistency_mode": "none",
+    "consistency_weight": 0.0,
+    "boundary_width_pixels": 2,
+    "split_sizes": {
+      "train": 24080,
+      "val": 6020
+    },
+    "torch": "2.7.1+cu128",
+    "train_color_jitter": {
+      "brightness": 0.15,
+      "contrast": 0.15,
+      "saturation": 0.15
+    },
+    "dice_loss_weight": 0.25,
+    "strong_view": {
+      "color_jitter": 0.3,
+      "gamma": [
+        0.75,
+        1.35
+      ]
+    },
+    "weight_decay": 0.0001,
+    "lr_schedule": {
+      "name": "cosine",
+      "epochs": 25,
+      "warmup_epochs": 0.25,
+      "minimum_lr_ratio": 0.05
+    }
+  },
+  "training_source": "syntheworld",
+  "prediction_sha256": "8c6cd5dd8dc1cefa4266efc437fcc059e229e1043865223555da6c4f406431c4",
+  "rle_order": "C",
+  "recorded_at": "2026-12-08T16:58:50.391958+00:00",
+  "inference_tta": "none",
+  "checkpoint_epoch": 24,
+  "local_validation": {
+    "pairs": 6020,
+    "valid_pixels": 1577774888,
+    "cross_entropy": 0.10098471137518035,
+    "seconds": 59.728200851008296,
+    "objective": 0.10098471137518035,
+    "mean_dice": 0.9681774041447606,
+    "pixel_accuracy": 0.9609856073460336,
+    "dice_by_class": {
+      "Other": 0.9553786353446226,
+      "Buildings": 0.9808249932789748,
+      "Water": 0.9871638783723954,
+      "Trees": 0.9493421095830495
+    },
+    "confusion_matrix": [
+      [
+        612585569,
+        6061596,
+        228676,
+        30647892
+      ],
+      [
+        6306501,
+        422823225,
+        9542,
+        2231249
+      ],
+      [
+        213383,
+        8883,
+        24228545,
+        95864
+      ],
+      [
+        13764090,
+        1914512,
+        73741,
+        456581620
+      ]
+    ],
+    "boundary_width_pixels": 2,
+    "mean_boundary_iou": 0.6545924916056879,
+    "boundary_iou_by_class": {
+      "Other": 0.6707541870841855,
+      "Buildings": 0.740592714885014,
+      "Water": 0.7116245434490082,
+      "Trees": 0.4953985210045438
+    }
+  }
+}

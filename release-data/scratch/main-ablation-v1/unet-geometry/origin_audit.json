@@ -1,0 +1,90 @@
+{
+  "dataset": "emiliiia/SyntheWorld-Ground-Cover-4Class",
+  "revision": "809a459b5cdff5b73586d15b93bd26682a7d71eb",
+  "manifest_sha256": "15ea8103792d9399242d8c1434c85a46e92aeb342fc4696aeee127853a8926d7",
+  "root": "/nfs_share/xiongyiran/ground-cover-segmentation/data/synthetic",
+  "image_size": [
+    512,
+    512
+  ],
+  "cross_split_rgb_duplicates": 0,
+  "source_state_sha256": "548cb64c83938b3ac6b972aa6915a3a36f30d5b7b6d884b7d4e576f872c0a81b",
+  "splits": {
+    "train": {
+      "pairs": 24080,
+      "unique_rgb": 24080,
+      "pixels": 6312427520,
+      "valid_pixels": 6311053016,
+      "classes": {
+        "0": {
+          "name": "Other",
+          "pixels": 2595717476,
+          "fraction_all": 0.4112074899515044,
+          "fraction_valid": 0.4112970481184752
+        },
+        "1": {
+          "name": "Buildings",
+          "pixels": 1738735077,
+          "fraction_all": 0.27544634318430955,
+          "fraction_valid": 0.2755063335059773
+        },
+        "2": {
+          "name": "Water",
+          "pixels": 95442681,
+          "fraction_all": 0.0151198062389792,
+          "fraction_valid": 0.015123099228929057
+        },
+        "3": {
+          "name": "Trees",
+          "pixels": 1881157782,
+          "fraction_all": 0.29800861491713415,
+          "fraction_valid": 0.29807351914661845
+        },
+        "255": {
+          "name": "Ignore",
+          "pixels": 1374504,
+          "fraction_all": 0.00021774570807270036,
+          "fraction_valid": null
+        }
+      }
+    },
+    "val": {
+      "pairs": 6020,
+      "unique_rgb": 6020,
+      "pixels": 1578106880,
+      "valid_pixels": 1577774888,
+      "classes": {
+        "0": {
+          "name": "Other",
+          "pixels": 649523733,
+          "fraction_all": 0.4115841209690436,
+          "fraction_valid": 0.4116707256149459
+        },
+        "1": {
+          "name": "Buildings",
+          "pixels": 431370517,
+          "fraction_all": 0.27334683250351205,
+          "fraction_valid": 0.2734043495563608
+        },
+        "2": {
+          "name": "Water",
+          "pixels": 24546675,
+          "fraction_all": 0.015554507309416203,
+          "fraction_valid": 0.01555778025540485
+        },
+        "3": {
+          "name": "Trees",
+          "pixels": 472333963,
+          "fraction_all": 0.299304165634206,
+          "fraction_valid": 0.29936714457328845
+        },
+        "255": {
+          "name": "Ignore",
+          "pixels": 331992,
+          "fraction_all": 0.0002103735838221553,
+          "fraction_valid": null
+        }
+      }
+    }
+  }
+}
