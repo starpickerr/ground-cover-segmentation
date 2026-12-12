@@ -6,6 +6,7 @@
 
 主讲只看四个方案：U-Net 提出问题，HRNet 定位错分，精修头验证改动，DeepLabV3+ 对照真实集表现。
 
+- [下载模型与复现推理](docs/experiments/checkpoints.md)：主讲四组和补充十一组分包，附 SHA-256 校验。
 - [答疑备查](docs/experiments/replication.md)：换一个随机种子，成像增强还有效吗？另附复现命令。
 - [实验归档](release-data/report/README.md)：按实验查训练配置、逐轮指标、固定光照测试与 Kaggle 提交编号。
 - [早期 U-Net 权重与复现](HANDOFF.md)：下文保留第一阶段的设计和命令，和课堂主讲分开。

@@ -24,4 +24,4 @@
 
 种子列链接到训练配置，光照列链接到固定压力测试。带 `seed43` 的目录为第二次运行。U-Net 中 `smg-no-geometry` 是 MixStyle 与双尺度头的组合，未使用几何损失。HRNet 的 detail 与 imaging 是独立实验。
 
-CSV 另含参数量、逐类指标、提交时间与预测文件 SHA-256。前四组沿用[原始账本](../experiment_scores.csv)及其目录；后续 11 组发布配置与数值日志，不含检查点和预测文件。早期 U-Net 与后续实验的 PyTorch CUDA 构建分别为 cu128、cu118，环境信息以各组配置为准。
+CSV 另含参数量、逐类指标、提交时间与预测文件 SHA-256。前四组沿用[原始账本](../experiment_scores.csv)及其目录；其余实验目录只保留配置和数值日志。15 组最佳检查点均按[主讲与补充两包](../../docs/experiments/checkpoints.md)分发，预测文件不随包提供。早期 U-Net 与后续实验的 PyTorch CUDA 构建分别为 cu128、cu118，环境信息以各组配置为准。
