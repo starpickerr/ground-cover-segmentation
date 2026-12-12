@@ -1,0 +1,24 @@
+{
+  "images": 6020,
+  "fields": [
+    "boundary_errors",
+    "boundary_pixels",
+    "interior_errors",
+    "interior_pixels"
+  ],
+  "counts": {
+    "A": [
+      43425115,
+      460513561,
+      978335,
+      661211974
+    ],
+    "H": [
+      62836729,
+      460513561,
+      1737909,
+      661211974
+    ]
+  },
+  "detail_first": true
+}

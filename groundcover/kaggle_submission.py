@@ -16,7 +16,7 @@ from urllib.parse import urlsplit
 
 import requests
 
-from . import COURSE_EXPERIMENT, INITIALIZATION, MODEL, ROOT
+from . import COURSE_EXPERIMENT, INITIALIZATION, MODELS, ROOT
 
 URL = "https://www.kaggle.com/mcp"
 COMPETITION = "ground-cover-segmentation-challenge-by-duality-ai-lunate-ai"
@@ -415,10 +415,10 @@ def main():
     if args.csv is None or args.config is None:
         parser.error("check, submit, and status require --csv and --config")
     config = json.loads(args.config.read_text())
-    if (config.get("experiment"), config.get("model"), config.get("initialization"), config.get("data_revision")) != (
-        COURSE_EXPERIMENT, MODEL, INITIALIZATION, COURSE_REVISION
+    if config.get("model") not in MODELS or (config.get("experiment"), config.get("initialization"), config.get("data_revision")) != (
+        COURSE_EXPERIMENT, INITIALIZATION, COURSE_REVISION
     ):
-        parser.error("Only full-data, randomly initialized U-Net runs are eligible for this course workflow")
+        parser.error("Only full-data, randomly initialized course runs are eligible for this course workflow")
     inference = json.loads(args.csv.resolve().with_name("inference.json").read_text())
     inferred_order = inference.get("rle_order")
     if (inference.get("model_setup") != config or inference.get("split") != "real_test"

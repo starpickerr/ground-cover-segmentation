@@ -15,7 +15,7 @@ from PIL import Image, ImageEnhance
 from torch.nn import functional as F
 from torch.utils.data import DataLoader, Dataset
 
-from . import COURSE_EXPERIMENT, INITIALIZATION, MODEL
+from . import COURSE_EXPERIMENT, INITIALIZATION, MODEL, HRNET, HRNET_DETAIL, DEEPLAB, MODELS
 from .boundary import BOUNDARY_WIDTH, boundary_counts, boundary_metrics
 from .consistency import view_consistency
 from .data import (
@@ -43,12 +43,13 @@ def photometric_view(rgb, strength, rng, gamma=None):
 
 
 class SyntheticDataset(Dataset):
-    def __init__(self, root, pairs, color_jitter=0.0, seed=0, dual_views=False, stress=False):
+    def __init__(self, root, pairs, color_jitter=0.0, seed=0, dual_views=False, stress=False, imaging_aug=False):
         self.files = SyntheticFiles(root)
         self.pairs = pairs
         self.color_jitter = color_jitter
         self.seed = seed
         self.dual_views = dual_views
+        self.imaging_aug = imaging_aug
         self.stress = stress
 
     def __len__(self):
@@ -68,6 +69,14 @@ class SyntheticDataset(Dataset):
         if self.dual_views:
             views.append(photometric_view(rgb, STRONG_COLOR_JITTER,
                                           random.Random(f"{self.seed}:{index}:strong"), STRONG_GAMMA))
+        if self.imaging_aug:
+            rng = random.Random(f"{self.seed}:{index}:imaging")
+            image = Image.fromarray(views[-1])
+            scale = rng.uniform(0.55, 1.0)
+            small = tuple(max(1, round(n * scale)) for n in image.size)
+            image = image.resize(small, Image.Resampling.BOX).resize(image.size, Image.Resampling.BILINEAR)
+            gains = np.array([rng.uniform(0.85, 1.15) for _ in range(3)], dtype=np.float32)
+            views[-1] = np.clip(np.asarray(image) * gains, 0, 255).astype(np.uint8)
         return torch.from_numpy(np.stack(views)).permute(0, 3, 1, 2), torch.from_numpy(mask)
 
 
@@ -105,7 +114,8 @@ def synthetic_splits(root, audit_path, smoke):
 def loader(root, pairs, args, shuffle=False, seed=0, stress=False):
     color_jitter = args.color_jitter if shuffle else 0.0
     return DataLoader(
-        SyntheticDataset(root, pairs, color_jitter, seed, dual_views=shuffle and args.dual_views, stress=stress),
+        SyntheticDataset(root, pairs, color_jitter, seed, dual_views=shuffle and args.dual_views, stress=stress,
+                         imaging_aug=shuffle and getattr(args, "imaging_aug", False)),
         batch_size=args.batch_size,
         shuffle=shuffle, generator=torch.Generator().manual_seed(seed),
         num_workers=args.workers, pin_memory=args.device.startswith("cuda"),
@@ -121,6 +131,16 @@ def new_model(args, components=""):
         raise RuntimeError("bf16 here requires a CUDA device with native bf16; use --precision fp32")
     if args.device == "cuda" and torch.cuda.device_count() != 1:
         raise ValueError("Expose exactly one GPU via CUDA_VISIBLE_DEVICES")
+    if getattr(args, "architecture", MODEL) == DEEPLAB:
+        if components:
+            raise ValueError("U-Net components do not apply to DeepLab")
+        from .deeplab import DeepLabPlus
+        return DeepLabPlus(args.device, args.precision)
+    if getattr(args, "architecture", MODEL) in (HRNET, HRNET_DETAIL):
+        if components:
+            raise ValueError("U-Net components do not apply to HRNet")
+        from .hrnet import HRNetSegmentation
+        return HRNetSegmentation(args.device, args.precision, args.architecture == HRNET_DETAIL)
     return UNet(args.device, args.precision, components)
 
 
@@ -262,13 +282,14 @@ def atomic_checkpoint(path, payload):
 def read_checkpoint(checkpoint):
     state = torch.load(checkpoint, weights_only=True, map_location="cpu")
     setup = state.get("setup", {})
-    if setup.get("model") != MODEL or setup.get("initialization") != INITIALIZATION or "model" not in state:
-        raise ValueError("Only randomly initialized U-Net course checkpoints are supported")
+    if setup.get("model") not in MODELS or setup.get("initialization") != INITIALIZATION or "model" not in state:
+        raise ValueError("Only randomly initialized course checkpoints are supported")
     return state
 
 
 def evaluation_model(args):
     state = read_checkpoint(args.checkpoint)
+    args.architecture = state["setup"]["model"]
     model = new_model(args, state["setup"].get("components", ""))
     model.load_state_dict(state["model"], strict=True)
     return model.eval(), state
@@ -312,6 +333,8 @@ def extend(args):
     args.parent_state = state
     args.parent_sha256 = sha256(checkpoint)
     args.seed = original["seed"]
+    args.architecture = original["model"]
+    args.imaging_aug = bool(original.get("imaging_augmentation"))
     args.components = original.get("components", "")
     args.precision = original["precision"]
     args.batch_size = original["batch_size"]
@@ -365,7 +388,7 @@ def train_locked(args, resources):
     original_epochs = parent["epoch"] if parent else args.epochs
     setup = {
         "experiment": "scratch_smoke" if args.smoke else COURSE_EXPERIMENT,
-        "model": MODEL, "initialization": INITIALIZATION,
+        "model": getattr(args, "architecture", MODEL), "initialization": INITIALIZATION,
         "data_revision": REVISION, "seed": args.seed,
         "trainable_parameters": sum(parameter.numel() for parameter in model.parameters()),
         "audit_sha256": training_audit_sha(args),
@@ -383,6 +406,8 @@ def train_locked(args, resources):
         if "g" in args.components:
             setup["geometry"] = {"distance": "chessboard", "radius": RADIUS, "ignore_margin": RADIUS + 1,
                                  "weight": GEOMETRY_WEIGHT, "huber_beta": HUBER_BETA}
+    if getattr(args, "imaging_aug", False):
+        setup["imaging_augmentation"] = {"scale": [0.55, 1.0], "rgb_gain": [0.85, 1.15], "view": "last"}
     if args.color_jitter:
         setup["train_color_jitter"] = {
             "brightness": args.color_jitter, "contrast": args.color_jitter, "saturation": args.color_jitter,

@@ -1,0 +1,53 @@
+{
+  "experiment": "scratch_course_segmentation",
+  "model": "scratch-hrnet-w18-v1",
+  "initialization": "random",
+  "data_revision": "809a459b5cdff5b73586d15b93bd26682a7d71eb",
+  "seed": 43,
+  "trainable_parameters": 9563344,
+  "audit_sha256": "da5ea0151419b05784506e1236bf9473a39feb4b4fce75204fdb8deae7be6989",
+  "batch_size": 16,
+  "precision": "bf16",
+  "learning_rate": 0.0003,
+  "epochs": 25,
+  "views_per_image": 2,
+  "consistency_mode": "none",
+  "consistency_weight": 0.0,
+  "boundary_width_pixels": 2,
+  "split_sizes": {
+    "train": 24080,
+    "val": 6020
+  },
+  "torch": "2.7.1+cu118",
+  "imaging_augmentation": {
+    "scale": [
+      0.55,
+      1.0
+    ],
+    "rgb_gain": [
+      0.85,
+      1.15
+    ],
+    "view": "last"
+  },
+  "train_color_jitter": {
+    "brightness": 0.15,
+    "contrast": 0.15,
+    "saturation": 0.15
+  },
+  "dice_loss_weight": 0.25,
+  "strong_view": {
+    "color_jitter": 0.3,
+    "gamma": [
+      0.75,
+      1.35
+    ]
+  },
+  "weight_decay": 0.0001,
+  "lr_schedule": {
+    "name": "cosine",
+    "epochs": 25,
+    "warmup_epochs": 0.25,
+    "minimum_lr_ratio": 0.05
+  }
+}

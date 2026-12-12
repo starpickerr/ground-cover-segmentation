@@ -1,7 +1,7 @@
 import argparse
 from pathlib import Path
 
-from . import INITIALIZATION, MODEL, ROOT
+from . import INITIALIZATION, MODEL, MODELS, ROOT
 from .data import SIZE, audit, write_json
 
 
@@ -38,15 +38,15 @@ def verify_model(args):
 
     from .train import new_model
 
-    model = new_model(args)
+    model = new_model(args).eval()
     with torch.inference_mode():
         rgb = torch.linspace(0, 255, 3 * SIZE * SIZE, device=args.device).to(torch.uint8)
         rgb = rgb.view(1, 3, SIZE, SIZE)
         logits = model(rgb)
         if logits.shape != (1, 4, SIZE, SIZE) or not torch.isfinite(logits).all():
-            raise ValueError("Expected finite four-class U-Net logits at the input resolution")
+            raise ValueError("Expected finite four-class logits at the input resolution")
     result = {
-        "model": MODEL, "initialization": INITIALIZATION,
+        "model": args.architecture, "initialization": INITIALIZATION,
         "device": args.device,
         "device_name": torch.cuda.get_device_name() if args.device == "cuda" else "CPU",
         "precision": args.precision,
@@ -65,13 +65,16 @@ def main():
     audit_parser.add_argument("--output", type=Path, default=ROOT / "data/synthetic_audit.json")
     audit_parser.add_argument("--workers", type=positive, default=4)
 
-    verify_parser = commands.add_parser("verify-model", help="initialize U-Net and verify a finite 512×512 forward")
+    verify_parser = commands.add_parser("verify-model", help="initialize a segmentation model and verify a finite 512×512 forward")
     model_options(verify_parser)
+    verify_parser.add_argument("--architecture", choices=MODELS, default=MODEL)
     verify_parser.add_argument("--output", type=Path)
 
     train_parser = commands.add_parser("train")
     model_options(train_parser)
+    train_parser.add_argument("--architecture", choices=MODELS, default=MODEL)
     synthetic_options(train_parser)
+    train_parser.add_argument("--imaging-aug", action="store_true")
     train_parser.add_argument("--components", choices=("s", "m", "g", "sm", "sg", "mg", "smg"), default="")
     train_parser.add_argument("--run", type=Path, required=True)
     train_parser.add_argument("--epochs", type=positive, default=1)
