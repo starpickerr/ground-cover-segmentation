@@ -2,7 +2,7 @@
 
 [汇报主线](../../REPORT_GUIDE.md) · [全量成绩 CSV](results.csv) · [逐轮 loss 与 accuracy](curves.svg) · [逐类 Dice 与混淆矩阵](classes.md)
 
-这里是备查档案。课堂展示使用[四方案主表](../../REPORT_GUIDE.md)。点击实验名查看逐轮训练与验证结果。轮次由合成验证 Mean Dice 最高值决定，同分取早。Boundary IoU 为四类平均，宽度 2 px。光照测试使用同一检查点，在合成验证图上施加水平亮度渐变。
+这里是备查档案。课堂展示使用[五组核心实验对照表](../../REPORT_GUIDE.md)。点击实验名查看逐轮训练与验证结果。轮次由合成验证 Mean Dice 最高值决定，同分取早。Boundary IoU 为四类平均，宽度 2 px。光照测试使用同一检查点，在合成验证图上施加水平亮度渐变。
 
 | 实验 | 种子 | 轮次 | Mean Dice | Boundary IoU | 光照 Dice | Public | Private | 提交编号 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -24,4 +24,4 @@
 
 种子列链接到训练配置，光照列链接到固定压力测试。带 `seed43` 的目录为第二次运行。U-Net 中 `smg-no-geometry` 是 MixStyle 与双尺度头的组合，未使用几何损失。HRNet 的 detail 与 imaging 是独立实验。
 
-CSV 另含参数量、逐类指标、提交时间与预测文件 SHA-256。前四组沿用[原始账本](../experiment_scores.csv)及其目录；其余实验目录只保留配置和数值日志。15 组最佳检查点均按[主讲与补充两包](../../docs/experiments/checkpoints.md)分发，预测文件不随包提供。早期 U-Net 与后续实验的 PyTorch CUDA 构建分别为 cu128、cu118，环境信息以各组配置为准。
+CSV 另含参数量、逐类指标、提交时间与预测文件 SHA-256。前四组沿用[原始账本](../experiment_scores.csv)及其目录；其余实验目录只保留配置和数值日志。15 组最佳检查点均按[v1.0 的两个发布包](../../docs/experiments/checkpoints.md)分发，预测文件不随包提供。早期 U-Net 与后续实验的 PyTorch CUDA 构建分别为 cu128、cu118，环境信息以各组配置为准。

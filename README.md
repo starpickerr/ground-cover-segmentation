@@ -2,11 +2,11 @@
 
 用 SyntheWorld 合成图像训练四类地表覆盖分割模型，在独立真实航拍图上评测。课程实验均从随机权重开始。[课程要求](AGENTS.md)
 
-**[10 分钟汇报｜从树冠边界到跨域表现](REPORT_GUIDE.md)**
+**[10 分钟汇报｜从多尺度特征融合到边界细化与跨域泛化](REPORT_GUIDE.md)**
 
-主讲只看四个方案：U-Net 提出问题，HRNet 定位错分，精修头验证改动，DeepLabV3+ 对照真实集表现。
+主讲五组实验：U-Net 基线与双尺度预测头、HRNet-W18 与残差精修版、DeepLabV3+。双尺度 U-Net 的合成区域和边界指标最高，但真实集最高单次分来自 DeepLabV3+。为什么两边的排序不同？从树木与其他地表的错分开始分析。
 
-- [下载模型与复现推理](docs/experiments/checkpoints.md)：主讲四组和补充十一组分包，附 SHA-256 校验。
+- [下载模型与复现推理](docs/experiments/checkpoints.md)：五组检查点位置、原版发布包与 SHA-256 校验。
 - [答疑备查](docs/experiments/replication.md)：换一个随机种子，成像增强还有效吗？另附复现命令。
 - [实验归档](release-data/report/README.md)：按实验查训练配置、逐轮指标、固定光照测试与 Kaggle 提交编号。
 - [早期 U-Net 权重与复现](HANDOFF.md)：下文保留第一阶段的设计和命令，和课堂主讲分开。

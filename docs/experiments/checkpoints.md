@@ -5,19 +5,22 @@
 从仓库根目录执行。下载只使用 Python 标准库，默认保存到 Git 忽略的 `models/`。不需要 Kaggle 账号，也不会自动提交。
 
 ```bash
-python download_models.py presentation   # 仅主讲四组，约 233 MiB
-python download_models.py supplementary  # 仅其余十一组，约 638 MiB
+python download_models.py presentation   # 原版四组，约 233 MiB
+python download_models.py supplementary  # 含双尺度 U-Net 的十一组，约 638 MiB
 python download_models.py all            # 两组都取，已安装的包跳过
 ```
 
 也可以从 [v1.0-course](https://github.com/starpickerr/ground-cover-segmentation/releases/tag/v1.0-course) 手动下载附件。用[仓库校验值](../../release-data/report/checkpoints.sha256)核对 ZIP，分别解压到 `models/presentation/` 和 `models/supplementary/`。每个子目录名与[成绩表](../../release-data/report/results.csv)的 run 列相同。每组只包含选中轮次的完整模型和配置，适用于验证、推理；不含续训用的优化器状态。
 
-| 主讲目录 | 轮次 | Kaggle 提交编号 |
+**复现当前五组主讲实验：** v1.0-course 保留原来的 4 + 11 分包。下载 `presentation` 后，第五个权重可直接使用仓库中的 [双尺度 U-Net best.pt](../../release-data/scratch/main-ablation-v1/unet-multiscale/best.pt) 和[配置](../../release-data/scratch/main-ablation-v1/unet-multiscale/config.json)，无需再下载整个补充包。若已下载 `all`，也可使用下表的解压路径。
+
+| 检查点目录（相对 models/） | 轮次 | Kaggle 提交编号 |
 |---|---:|---:|
-| unet-baseline | 24 | 59558110 |
-| hrnet-w18 | 24 | 59654238 |
-| hrnet-detail | 24 | 59665842 |
-| deeplab-r50 | 23 | 59700738 |
+| presentation/unet-baseline | 24 | 59558110 |
+| supplementary/unet-multiscale | 25 | 59592211 |
+| presentation/hrnet-w18 | 24 | 59654238 |
+| presentation/hrnet-detail | 24 | 59665842 |
+| presentation/deeplab-r50 | 23 | 59700738 |
 
 ## 复查合成验证指标
 

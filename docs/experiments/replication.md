@@ -32,7 +32,7 @@ python -m groundcover train --architecture scratch-deeplabv3plus-r50 \
   --save-epoch 5 --save-epoch 15 --save-epoch 25
 ```
 
-- HRNet 基线改用 `scratch-hrnet-w18-v1`；精修版为 `scratch-hrnet-w18-detail-v1`，不加成像增强。U-Net 复现见[早期记录](../../HANDOFF.md)。
+- HRNet 基线改用 `scratch-hrnet-w18-v1`；精修版为 `scratch-hrnet-w18-detail-v1`，不加成像增强。U-Net 基线与双尺度版分别运行 `sh run_experiment.sh train unet-baseline` 和 `sh run_experiment.sh train unet-multiscale`，复现时使用新的输出目录，详见[早期记录](../../HANDOFF.md)。
 - 配对实验为同一架构、相同种子分别关闭和打开 `--imaging-aug`。第二轮设 `--seed 43`。每次更换输出目录。训练目标为交叉熵加 0.25 倍 Soft Dice 损失，优化器为 AdamW。
 - 先按干净合成验证 Mean Dice 选检查点，同分取最早。只用固定检查点对真实测试图做单次推理，关闭 TTA，按 C 顺序编码。验证集损失曲线使用交叉熵；训练像素准确率取弱视图。
 - [实验索引](../../release-data/report/README.md)按运行列出选中轮次、完整配置、逐轮日志与外部评分。真实测试图不用于训练、拟合变换参数或选择轮次。
